@@ -1,0 +1,13 @@
+<view class="page">
+  <nav-bar title="已报名" showBack="{{true}}" background="#F3EEE6" />
+  <view class="wrap">
+    <view class="rule"></view>
+    <view class="title serif">{{success.title}}</view>
+    <view class="event serif" wx:if="{{title}}">{{title}}</view>
+    <view class="when" wx:if="{{when}}">{{when}}</view>
+    <view class="body">{{success.body}}</view>
+    <view class="quiet">{{success.quiet}}</view>
+    <view class="btn" hover-class="pressed" hover-stay-time="80" bindtap="goHome">返回首页</view>
+    <view class="btn-ghost" hover-class="pressed" hover-stay-time="80" bindtap="goActivities">看看其他场次</view>
+  </view>
+</view>

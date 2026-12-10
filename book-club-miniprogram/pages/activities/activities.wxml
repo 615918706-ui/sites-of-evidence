@@ -1,0 +1,40 @@
+<view class="page">
+  <nav-bar title="活动" background="#F3EEE6" />
+  <view class="notice" wx:if="{{showNotice}}">{{notice}}</view>
+
+  <view class="wrap" wx:if="{{list.length}}">
+    <view class="lede">{{intro}}</view>
+    <view
+      class="row"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="openDetail"
+      hover-class="pressed"
+      hover-stay-time="80"
+    >
+      <view class="date">
+        <view class="day serif">{{item.day}}</view>
+        <view class="month">{{item.month}}</view>
+      </view>
+      <view class="main">
+        <view class="top">
+          <text class="status {{item.status}}">{{item.statusText}}</text>
+          <text class="time">{{item.weekday}} {{item.time}}</text>
+        </view>
+        <view class="theme serif">{{item.theme}}</view>
+        <view class="book">{{item.book}} · {{item.author}}</view>
+        <view class="loc">{{item.location}}</view>
+        <view
+          wx:if="{{item.status === 'open'}}"
+          class="signup"
+          catchtap="onSignup"
+          data-id="{{item.id}}"
+        >报名</view>
+      </view>
+    </view>
+    <view class="btn" hover-class="pressed" hover-stay-time="80" bindtap="goSignup">报名参加</view>
+  </view>
+
+  <empty-state wx:else title="还没有排期" desc="新的一场写进配置文件后，会出现在这里。" />
+</view>

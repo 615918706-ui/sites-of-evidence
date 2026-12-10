@@ -1,0 +1,66 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/activities/activities",
+    "pages/activity-detail/activity-detail",
+    "pages/culture/culture",
+    "pages/gallery/gallery",
+    "pages/signup/signup",
+    "pages/signup-success/signup-success",
+    "pages/privacy/privacy",
+    "pages/admin/admin"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F3EEE6",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "拾光读书会",
+    "backgroundColor": "#F3EEE6",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#9A8F86",
+    "selectedColor": "#3A2E28",
+    "backgroundColor": "#FBF8F4",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-on.png"
+      },
+      {
+        "pagePath": "pages/activities/activities",
+        "text": "活动",
+        "iconPath": "assets/icons/activity.png",
+        "selectedIconPath": "assets/icons/activity-on.png"
+      },
+      {
+        "pagePath": "pages/culture/culture",
+        "text": "文化",
+        "iconPath": "assets/icons/culture.png",
+        "selectedIconPath": "assets/icons/culture-on.png"
+      },
+      {
+        "pagePath": "pages/gallery/gallery",
+        "text": "相册",
+        "iconPath": "assets/icons/gallery.png",
+        "selectedIconPath": "assets/icons/gallery-on.png"
+      },
+      {
+        "pagePath": "pages/signup/signup",
+        "text": "报名",
+        "iconPath": "assets/icons/signup.png",
+        "selectedIconPath": "assets/icons/signup-on.png"
+      }
+    ]
+  },
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/nav-bar",
+    "empty-state": "/components/empty-state/empty-state",
+    "privacy-popup": "/components/privacy-popup/privacy-popup"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "__usePrivacyCheck__": true
+}

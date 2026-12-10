@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "报名名单",
+  "navigationBarBackgroundColor": "#F3EEE6",
+  "backgroundColor": "#F3EEE6",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

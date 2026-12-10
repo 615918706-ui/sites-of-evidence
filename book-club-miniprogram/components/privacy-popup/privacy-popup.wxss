@@ -1,0 +1,69 @@
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  background: rgba(44, 38, 31, 0.46);
+}
+
+.panel {
+  width: 100%;
+  padding: 48rpx 40rpx 36rpx;
+  background: #FBF8F4;
+  border-radius: 28rpx;
+}
+
+.title {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+  font-size: 36rpx;
+  color: #2C261F;
+}
+
+.body {
+  margin-top: 20rpx;
+  font-size: 26rpx;
+  line-height: 1.75;
+  color: #5E564E;
+}
+
+.link {
+  color: #6B5344;
+  text-decoration: underline;
+}
+
+.actions {
+  display: flex;
+  margin-top: 36rpx;
+}
+
+.ghost,
+.solid {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+}
+
+.ghost {
+  margin-right: 16rpx;
+  color: #5E564E;
+  border: 2rpx solid #E4D9CC;
+  background: transparent;
+}
+
+.solid {
+  color: #F6F1EA;
+  background: #3A2E28;
+}
+
+button::after {
+  border: none;
+}

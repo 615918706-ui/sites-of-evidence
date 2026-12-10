@@ -1,0 +1,91 @@
+<view class="page">
+  <nav-bar title="" background="#F3EEE6" />
+  <view class="notice" wx:if="{{showNotice}}">{{notice}}</view>
+
+  <view class="wrap head">
+    <view class="eyebrow">{{eyebrow}}</view>
+    <view class="brand serif">{{name}}</view>
+    <view class="slogan serif">{{slogan}}</view>
+    <view class="intro">{{intro}}</view>
+  </view>
+
+  <swiper
+    wx:if="{{slides.length}}"
+    class="hero-swiper"
+    autoplay="{{slides.length > 1}}"
+    circular="{{slides.length > 1}}"
+    interval="4800"
+    duration="650"
+    easing-function="easeOutCubic"
+    previous-margin="40rpx"
+    next-margin="40rpx"
+    bindchange="onSlideChange"
+  >
+    <swiper-item wx:for="{{slides}}" wx:key="id">
+      <view class="slide" data-id="{{item.activityId}}" bindtap="onSlideTap">
+        <image class="slide-img" src="{{item.src}}" mode="aspectFill" />
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <view
+    class="caption"
+    wx:if="{{slides.length}}"
+    data-id="{{slides[current].activityId}}"
+    bindtap="onSlideTap"
+  >
+    <view class="caption-kicker">{{slides[current].kicker}}</view>
+    <view class="caption-title serif">{{slides[current].title}}</view>
+  </view>
+
+  <view class="dots" wx:if="{{slides.length > 1}}">
+    <view wx:for="{{slides}}" wx:key="id" class="dot {{index === current ? 'on' : ''}}"></view>
+  </view>
+
+  <view class="wrap">
+    <view class="btn" hover-class="pressed" hover-stay-time="80" bindtap="signupNext">报名参加</view>
+
+    <view class="block" wx:if="{{next}}">
+      <view class="section-label">最近一场</view>
+      <view class="feature" data-id="{{next.id}}" bindtap="openDetail" hover-class="pressed" hover-stay-time="80">
+        <image class="feature-img" src="{{next.cover}}" mode="aspectFill" />
+        <view class="feature-body">
+          <view class="feature-meta">{{next.dateText}} · {{next.weekday}} · {{next.time}}</view>
+          <view class="feature-title serif">{{next.theme}}</view>
+          <view class="feature-book">{{next.book}} · {{next.author}}</view>
+          <view class="feature-loc">{{next.location}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="toc">
+      <view
+        class="toc-item"
+        wx:for="{{entries}}"
+        wx:key="no"
+        data-index="{{index}}"
+        bindtap="onEntry"
+        hover-class="pressed"
+        hover-stay-time="80"
+      >
+        <view class="toc-no">{{item.no}}</view>
+        <view class="toc-main">
+          <view class="toc-title serif">{{item.title}}</view>
+          <view class="toc-desc">{{item.desc}}</view>
+        </view>
+        <view class="chevron"></view>
+      </view>
+    </view>
+
+    <view class="quote">
+      <view class="quote-text serif">{{quote.text}}</view>
+      <view class="quote-from">{{quote.from}}</view>
+    </view>
+
+    <view class="foot">
+      <view class="foot-name serif">{{companyName}}</view>
+      <view class="foot-line">{{slogan}}</view>
+      <view class="staff" bindtap="goAdmin">工作人员入口</view>
+    </view>
+  </view>
+</view>

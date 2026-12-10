@@ -1,0 +1,9 @@
+{
+  "name": "bookclub",
+  "version": "1.0.0",
+  "description": "拾光读书会报名、查询与导出",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.4"
+  }
+}

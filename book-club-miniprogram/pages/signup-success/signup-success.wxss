@@ -1,0 +1,44 @@
+.wrap {
+  padding-top: 72rpx;
+}
+
+.rule {
+  width: 48rpx;
+  height: 2rpx;
+  background: #A68456;
+}
+
+.title {
+  margin-top: 28rpx;
+  font-size: 64rpx;
+  line-height: 1.25;
+}
+
+.event {
+  margin-top: 36rpx;
+  font-size: 36rpx;
+  line-height: 1.45;
+}
+
+.when {
+  margin-top: 10rpx;
+  color: #8C8178;
+  font-size: 26rpx;
+}
+
+.body,
+.quiet {
+  color: #5E564E;
+  font-size: 30rpx;
+  line-height: 1.85;
+}
+
+.body {
+  margin-top: 36rpx;
+}
+
+.quiet {
+  margin-top: 20rpx;
+  color: #8C8178;
+  font-size: 26rpx;
+}

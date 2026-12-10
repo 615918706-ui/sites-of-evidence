@@ -1,0 +1,70 @@
+<view class="page">
+  <nav-bar title="报名名单" showBack="{{true}}" background="#F3EEE6" />
+
+  <view class="loading" wx:if="{{loading && !ready}}">
+    <view class="loading-mark"></view>
+    <text>载入中</text>
+  </view>
+
+  <block wx:elif="{{!isAdmin && ready && !error}}">
+    <empty-state title="仅工作人员可查看" desc="{{forbiddenDesc}}" />
+    <view class="oid" wx:if="{{openid}}">
+      <view class="oid-label">当前微信 openid</view>
+      <view class="oid-value">{{openid}}</view>
+      <view class="btn" hover-class="pressed" hover-stay-time="80" bindtap="onCopyOpenid">复制 openid</view>
+    </view>
+  </block>
+
+  <block wx:elif="{{error}}">
+    <empty-state title="没有读到名单" desc="{{error}}" />
+    <view class="wrap">
+      <view class="btn" hover-class="pressed" hover-stay-time="80" bindtap="onRetry">重试</view>
+    </view>
+  </block>
+
+  <view class="wrap" wx:else>
+    <view class="mock" wx:if="{{mock}}">当前是本地模拟。名单来自这台设备上提交的报名，尚未连接云数据库。</view>
+    <view class="head">
+      <view>
+        <view class="count serif">{{total}}</view>
+        <view class="count-label">条报名</view>
+      </view>
+      <view class="export" hover-class="pressed" hover-stay-time="80" bindtap="onExport">导出表格</view>
+    </view>
+    <view class="export-ready" wx:if="{{exportedPath}}" bindtap="onShareFile">
+      已导出 {{exportedCount}} 条，点此转发 CSV（可用 Excel 打开）
+    </view>
+
+    <scroll-view class="filters" scroll-x show-scrollbar="{{false}}">
+      <view class="filter-row">
+        <view class="chip {{filterId === '' ? 'on' : ''}}" data-id="" bindtap="onFilter">全部</view>
+        <view
+          class="chip {{filterId === item.id ? 'on' : ''}}"
+          wx:for="{{activities}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onFilter"
+        >{{item.theme}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="hint" wx:if="{{truncated}}">这里显示最近 200 条。导出的表格会包含更多记录。</view>
+
+    <empty-state wx:if="{{!list.length}}" title="还没有报名" desc="有人提交之后，名字和电话会出现在这里。" />
+
+    <view class="card" wx:for="{{list}}" wx:key="id">
+      <view class="card-top">
+        <view>
+          <view class="name serif">{{item.name}}</view>
+          <view class="phone">{{item.phoneText}}</view>
+        </view>
+        <view class="people">{{item.attendees}} 人</view>
+      </view>
+      <view class="activity">{{item.activityTitle}}</view>
+      <view class="meta">{{item.activityDate}} · {{item.createdAtText}}</view>
+      <view class="meta">{{item.company}} · {{item.source}}</view>
+      <view class="notes" wx:if="{{item.notes}}">{{item.notes}}</view>
+      <view class="del" data-id="{{item.id}}" bindtap="onRemove">删除</view>
+    </view>
+  </view>
+</view>

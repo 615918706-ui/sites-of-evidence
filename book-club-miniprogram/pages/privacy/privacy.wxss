@@ -1,0 +1,49 @@
+.h1 {
+  font-size: 56rpx;
+}
+
+.updated {
+  margin-top: 12rpx;
+  color: #8C8178;
+  font-size: 24rpx;
+}
+
+.inline {
+  margin: 28rpx 0 0;
+}
+
+.sec {
+  margin-top: 48rpx;
+}
+
+.h {
+  font-size: 34rpx;
+  line-height: 1.4;
+}
+
+.p {
+  margin-top: 16rpx;
+  color: #5E564E;
+  font-size: 28rpx;
+  line-height: 1.85;
+}
+
+.mail-label {
+  margin-top: 56rpx;
+  color: #8C8178;
+  font-size: 22rpx;
+  letter-spacing: 4rpx;
+}
+
+.mail {
+  margin-top: 12rpx;
+  font-size: 32rpx;
+  color: #3A2E28;
+  text-decoration: underline;
+}
+
+.mail-hint {
+  margin-top: 8rpx;
+  color: #B3A79C;
+  font-size: 22rpx;
+}

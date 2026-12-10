@@ -1,0 +1,33 @@
+<view class="page">
+  <nav-bar title="文化" background="#F3EEE6" />
+  <view class="notice" wx:if="{{showNotice}}">{{notice}}</view>
+  <view class="wrap">
+    <view class="eyebrow">{{companyName}}</view>
+    <view class="h1 serif">{{culture.headline}}</view>
+    <view class="lede">{{culture.lede}}</view>
+
+    <view class="mission">
+      <view class="kicker">使命</view>
+      <view class="mission-text serif">{{culture.mission}}</view>
+    </view>
+
+    <view class="vision">
+      <view class="kicker">愿景</view>
+      <view class="vision-text">{{culture.vision}}</view>
+    </view>
+
+    <view class="kicker block-kicker">价值</view>
+    <view class="value" wx:for="{{culture.values}}" wx:key="title">
+      <view class="value-no">0{{index + 1}}</view>
+      <view class="value-body">
+        <view class="value-title serif">{{item.title}}</view>
+        <view class="value-text">{{item.text}}</view>
+      </view>
+    </view>
+
+    <view class="kicker block-kicker">关于我们</view>
+    <view class="story" wx:for="{{culture.story}}" wx:for-item="para" wx:key="*this">{{para}}</view>
+
+    <view class="btn" hover-class="pressed" hover-stay-time="80" bindtap="goSignup">报名参加</view>
+  </view>
+</view>

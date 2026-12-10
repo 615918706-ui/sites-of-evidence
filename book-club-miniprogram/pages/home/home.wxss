@@ -1,0 +1,208 @@
+.head {
+  padding-top: 28rpx;
+  padding-bottom: 0;
+}
+
+.eyebrow {
+  font-size: 22rpx;
+  letter-spacing: 8rpx;
+  color: #8C8178;
+}
+
+.brand {
+  margin-top: 16rpx;
+  font-size: 72rpx;
+  line-height: 1.18;
+  color: #2C261F;
+}
+
+.slogan {
+  margin-top: 18rpx;
+  font-size: 34rpx;
+  line-height: 1.45;
+  color: #5E564E;
+}
+
+.intro {
+  margin-top: 28rpx;
+  color: #5E564E;
+  font-size: 28rpx;
+  line-height: 1.9;
+}
+
+.hero-swiper {
+  height: 800rpx;
+  margin-top: 48rpx;
+}
+
+.slide {
+  height: 800rpx;
+  margin: 0 10rpx;
+  border-radius: 28rpx;
+  overflow: hidden;
+  position: relative;
+  background: #E4D9CC;
+}
+
+.slide-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.caption {
+  padding: 28rpx 56rpx 0;
+}
+
+.caption-kicker {
+  font-size: 22rpx;
+  letter-spacing: 6rpx;
+  color: #A68456;
+}
+
+.caption-title {
+  margin-top: 8rpx;
+  font-size: 40rpx;
+  line-height: 1.35;
+}
+
+.dots {
+  display: flex;
+  padding: 22rpx 56rpx 0;
+}
+
+.dot {
+  width: 28rpx;
+  height: 4rpx;
+  margin-right: 10rpx;
+  background: #E4D9CC;
+  border-radius: 4rpx;
+}
+
+.dot.on {
+  width: 48rpx;
+  background: #3A2E28;
+}
+
+.feature {
+  background: #FBF8F4;
+  border: 1rpx solid #E4D9CC;
+  border-radius: 28rpx;
+  overflow: hidden;
+}
+
+.feature-img {
+  width: 100%;
+  height: 380rpx;
+  display: block;
+  background: #E4D9CC;
+}
+
+.feature-body {
+  padding: 32rpx 32rpx 36rpx;
+}
+
+.feature-meta,
+.feature-book,
+.feature-loc {
+  color: #8C8178;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.feature-title {
+  margin: 12rpx 0 8rpx;
+  font-size: 40rpx;
+  line-height: 1.35;
+  color: #2C261F;
+}
+
+.feature-loc {
+  margin-top: 12rpx;
+}
+
+.toc {
+  margin-top: 56rpx;
+}
+
+.toc-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx 0;
+  border-top: 1rpx solid #E4D9CC;
+}
+
+.toc-item:last-child {
+  border-bottom: 1rpx solid #E4D9CC;
+}
+
+.toc-no {
+  width: 72rpx;
+  color: #A68456;
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+}
+
+.toc-main {
+  flex: 1;
+}
+
+.toc-title {
+  font-size: 34rpx;
+  line-height: 1.35;
+}
+
+.toc-desc {
+  margin-top: 6rpx;
+  color: #8C8178;
+  font-size: 24rpx;
+}
+
+.chevron {
+  width: 14rpx;
+  height: 14rpx;
+  margin-left: 16rpx;
+  border-top: 2rpx solid #C4B5A5;
+  border-right: 2rpx solid #C4B5A5;
+  transform: rotate(45deg);
+}
+
+.quote {
+  margin-top: 72rpx;
+  padding-top: 36rpx;
+  border-top: 1rpx solid #E4D9CC;
+}
+
+.quote-text {
+  font-size: 36rpx;
+  line-height: 1.65;
+}
+
+.quote-from {
+  margin-top: 16rpx;
+  color: #8C8178;
+  font-size: 22rpx;
+  letter-spacing: 4rpx;
+}
+
+.foot {
+  margin-top: 80rpx;
+  padding-bottom: 24rpx;
+}
+
+.foot-name {
+  font-size: 32rpx;
+}
+
+.foot-line {
+  margin-top: 8rpx;
+  color: #8C8178;
+  font-size: 24rpx;
+}
+
+.staff {
+  margin-top: 28rpx;
+  color: #B3A79C;
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+}

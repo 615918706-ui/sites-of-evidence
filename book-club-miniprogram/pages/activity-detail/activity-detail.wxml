@@ -1,0 +1,76 @@
+<view class="page {{activity ? 'has-dock' : ''}}">
+  <nav-bar title="活动详情" showBack="{{true}}" background="#F3EEE6" />
+
+  <block wx:if="{{activity}}">
+    <view class="hero">
+      <image class="hero-img" src="{{activity.cover}}" mode="aspectFill" />
+    </view>
+    <view class="wrap body">
+      <view class="status {{activity.status}}">{{activity.statusText}}</view>
+      <view class="title serif">{{activity.theme}}</view>
+      <view class="summary">{{activity.summary}}</view>
+
+      <view class="book">
+        <view class="kicker">这一本</view>
+        <view class="book-title serif">{{activity.book}}</view>
+        <view class="book-author">{{activity.author}}</view>
+      </view>
+
+      <view class="meta">
+        <view class="meta-row">
+          <view class="meta-k">时间</view>
+          <view class="meta-v">{{activity.dateText}} {{activity.weekday}} {{activity.time}}</view>
+        </view>
+        <view class="meta-row">
+          <view class="meta-k">地点</view>
+          <view class="meta-v">{{activity.location}}</view>
+        </view>
+        <view class="meta-row" wx:if="{{activity.address}}">
+          <view class="meta-k">地址</view>
+          <view class="meta-v">{{activity.address}}</view>
+        </view>
+        <view class="meta-row" wx:if="{{activity.capacity}}">
+          <view class="meta-k">人数</view>
+          <view class="meta-v">限 {{activity.capacity}} 人</view>
+        </view>
+      </view>
+
+      <view class="para" wx:for="{{activity.description}}" wx:key="*this">{{item}}</view>
+      <view class="bring" wx:if="{{activity.bring}}">{{activity.bring}}</view>
+
+      <view class="section-label" wx:if="{{others.length}}">其他场次</view>
+      <view
+        class="other"
+        wx:for="{{others}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="openOther"
+        hover-class="pressed"
+        hover-stay-time="80"
+      >
+        <view class="other-date">{{item.month}}{{item.day}}日</view>
+        <view class="other-theme serif">{{item.theme}}</view>
+        <view class="other-book">{{item.book}}</view>
+      </view>
+    </view>
+
+    <view class="dock">
+      <view class="dock-meta">
+        <view class="dock-status">{{activity.statusText}}</view>
+        <view class="dock-sub" wx:if="{{activity.capacity}}">限 {{activity.capacity}} 人</view>
+      </view>
+      <view
+        class="dock-btn {{activity.status === 'open' ? '' : 'disabled'}}"
+        hover-class="pressed"
+        hover-stay-time="80"
+        bindtap="onSignup"
+      >{{activity.status === 'open' ? '报名参加' : '报名已截止'}}</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <empty-state title="没有找到这场活动" desc="它可能已从日程里取下。">
+      <view class="btn" hover-class="pressed" hover-stay-time="80" bindtap="goActivities">返回活动列表</view>
+    </empty-state>
+  </block>
+</view>
