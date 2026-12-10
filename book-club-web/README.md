@@ -10,9 +10,11 @@
 
 https://615918706-ui.github.io/sites-of-evidence/book-club-web/
 
-合并前不要用 GitHub Actions 把本分支发布成 Pages，那会换掉根目录上已有的站点。合并前可先打开这条静态预览（不改现有站点）：
+合并前不要用 GitHub Actions 把本分支发布成 Pages，那会换掉根目录上已有的站点。合并前可先打开这条预览（不改现有站点）：
 
 https://raw.githack.com/615918706-ui/sites-of-evidence/cursor/book-club-miniprogram-145f/book-club-web/index.html
+
+若页面先出现 “Open the page”，点一次即可进入。这是托管方对第三方网页的确认，不是读书会自己的步骤。
 
 本地预览：
 
