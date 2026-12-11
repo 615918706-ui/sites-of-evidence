@@ -1,6 +1,5 @@
 <view class="page">
   <nav-bar title="相册" background="#FEF3D5" />
-  <view class="notice" wx:if="{{showNotice}}">{{notice}}</view>
 
   <view class="wrap" wx:if="{{left.length || right.length}}">
     <view class="lede">{{intro}}</view>
@@ -35,5 +34,5 @@
     <view class="btn" hover-class="pressed" hover-stay-time="80" bindtap="goSignup">报名参加</view>
   </view>
 
-  <empty-state wx:else title="相册还是空的" desc="把照片放进配置文件的 gallery，或换成云存储地址。" />
+  <empty-state wx:else title="相册还是空的" desc="照片还在整理。" />
 </view>

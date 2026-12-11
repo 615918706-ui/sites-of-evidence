@@ -23,7 +23,6 @@
   </block>
 
   <view class="wrap" wx:else>
-    <view class="mock" wx:if="{{mock}}">当前是本地模拟。名单来自这台设备上提交的报名，尚未连接云数据库。</view>
     <view class="head">
       <view>
         <view class="count serif">{{total}}</view>

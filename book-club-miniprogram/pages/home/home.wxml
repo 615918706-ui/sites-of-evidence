@@ -1,10 +1,8 @@
 <view class="page">
   <nav-bar title="" background="#FEF3D5" />
-  <view class="notice" wx:if="{{showNotice}}">{{notice}}</view>
 
   <view class="wrap head">
     <image class="logo" src="/assets/brand/logo.png" mode="widthFix" />
-    <view class="eyebrow">{{eyebrow}}</view>
     <view class="slogan serif">{{slogan}}</view>
     <view class="intro">{{intro}}</view>
   </view>
@@ -17,13 +15,11 @@
     interval="4800"
     duration="650"
     easing-function="easeOutCubic"
-    previous-margin="40rpx"
-    next-margin="40rpx"
     bindchange="onSlideChange"
   >
     <swiper-item wx:for="{{slides}}" wx:key="id">
       <view class="slide" data-id="{{item.activityId}}" bindtap="onSlideTap">
-        <image class="slide-img" src="{{item.src}}" mode="aspectFill" />
+        <view class="slide-img" style="background-image: url({{item.src}}); background-position: {{item.focus}};"></view>
       </view>
     </swiper-item>
   </swiper>
@@ -79,7 +75,7 @@
 
     <view class="quote">
       <view class="quote-text serif">{{quote.text}}</view>
-      <view class="quote-from">{{quote.from}}</view>
+      <view class="quote-from" wx:if="{{quote.from}}">{{quote.from}}</view>
     </view>
 
     <view class="foot">

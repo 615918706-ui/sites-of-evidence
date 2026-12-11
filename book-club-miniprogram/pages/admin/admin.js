@@ -61,9 +61,7 @@ Page({
         })
         return null
       }
-      var forbiddenDesc = me.mock
-        ? '当前是本地模拟，且没有打开管理员预览。请在 config/club.js 把 devPreviewAsAdmin 设为 true。'
-        : '把下面的 openid 写入 cloudfunctions/bookclub/config.js 的 adminOpenids，然后重新部署云函数。'
+      var forbiddenDesc = '这份名单不对来宾开放。'
       that.setData({
         mock: !!me.mock,
         openid: me.openid || '',

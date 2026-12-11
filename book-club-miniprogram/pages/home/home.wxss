@@ -33,23 +33,21 @@
 }
 
 .hero-swiper {
-  height: 800rpx;
-  margin-top: 48rpx;
+  height: 1000rpx;
+  margin-top: 36rpx;
 }
 
 .slide {
-  height: 800rpx;
-  margin: 0 10rpx;
-  border-radius: 28rpx;
+  height: 1000rpx;
   overflow: hidden;
-  position: relative;
   background: #E8D3A4;
 }
 
 .slide-img {
   width: 100%;
   height: 100%;
-  display: block;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .caption {

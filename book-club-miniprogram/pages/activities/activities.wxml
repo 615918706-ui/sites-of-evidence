@@ -1,6 +1,5 @@
 <view class="page">
   <nav-bar title="活动" background="#FEF3D5" />
-  <view class="notice" wx:if="{{showNotice}}">{{notice}}</view>
 
   <view class="wrap" wx:if="{{list.length}}">
     <view class="lede">{{intro}}</view>
@@ -36,5 +35,5 @@
     <view class="btn" hover-class="pressed" hover-stay-time="80" bindtap="goSignup">报名参加</view>
   </view>
 
-  <empty-state wx:else title="还没有排期" desc="新的一场写进配置文件后，会出现在这里。" />
+  <empty-state wx:else title="还没有排期" desc="新的一场确定后，会出现在这里。" />
 </view>

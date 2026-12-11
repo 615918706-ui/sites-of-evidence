@@ -184,7 +184,7 @@
     }).then(function (body) {
       return body || { ok: false, code: 'EMPTY', message: '没有收到服务器响应' }
     }).catch(function () {
-      return { ok: false, code: 'CALL_FAIL', message: '接口调用失败。请检查 js/data.js 里的 api.baseUrl，或暂时改回 local。' }
+      return { ok: false, code: 'CALL_FAIL', message: '暂时无法提交，请稍后再试。' }
     })
   }
 

@@ -67,11 +67,6 @@
     return ''
   }
 
-  function notice() {
-    if (!CLUB.showPlaceholderNotice) return ''
-    return '<div class="notice">' + esc(CLUB.placeholderNotice) + '</div>'
-  }
-
   function onLeave(fn) { cleanups.push(fn) }
   function cleanup() {
     cleanups.forEach(function (fn) { fn() })
@@ -110,7 +105,11 @@
     navBack.hidden = !!tab
     tabbar.hidden = !tab
     appEl.classList.toggle('has-tab', !!tab)
+    appEl.classList.toggle('has-back', !tab)
     appEl.classList.toggle('has-dock', route.name === 'activity')
+    document.querySelectorAll('.desk-nav a[data-tab]').forEach(function (link) {
+      link.classList.toggle('active', link.getAttribute('data-tab') === tab)
+    })
     tabbar.querySelectorAll('a').forEach(function (link) {
       link.classList.toggle('active', link.getAttribute('data-tab') === tab)
     })
@@ -120,7 +119,7 @@
   function renderHome() {
     var next = openActivities()[0]
     var slides = CLUB.heroSlides.map(function (item) {
-      return '<div class="slide"><a class="slide-card" href="#/activity/' + esc(item.activityId) + '"><img src="' + esc(item.src) + '" alt="' + esc(item.title) + '"></a></div>'
+      return '<div class="slide"><a class="slide-card" href="#/activity/' + esc(item.activityId) + '"><img src="' + esc(item.src) + '" alt="' + esc(item.title) + '" style="object-position:' + esc(item.focus || 'center center') + '"></a></div>'
     }).join('')
     var dots = CLUB.heroSlides.map(function (_, index) {
       return '<i class="dot' + (index === 0 ? ' on' : '') + '"></i>'
@@ -139,14 +138,11 @@
       feature = '<div class="section-label">最近一场</div><a class="feature" href="#/activity/' + esc(next.id) + '"><img class="feature-img" src="' + esc(next.cover) + '" alt=""><div class="feature-body"><div class="feature-meta">' + esc(next.dateText) + ' · ' + esc(next.weekday) + ' · ' + esc(next.time) + '</div><div class="feature-title serif">' + esc(next.theme) + '</div><div class="feature-book">' + esc(next.book) + ' · ' + esc(next.author) + '</div><div class="feature-loc">' + esc(next.location) + '</div></div></a>'
     }
     var signupHref = next ? '#/signup?activity=' + encodeURIComponent(next.id) : '#/signup'
-    return notice() +
-      '<div class="wrap head"><h1 class="logo-hero"><picture><source srcset="' + esc(CLUB.logo) + '" type="image/webp"><img src="' + esc(CLUB.logoPng) + '" alt="' + esc(CLUB.name) + '"></picture></h1><div class="eyebrow en">' + esc(CLUB.eyebrow) + '</div><div class="slogan serif">' + esc(CLUB.slogan) + '</div><div class="intro">' + esc(CLUB.intro) + '</div></div>' +
-      '<div class="swiper"><div class="track">' + slides + '</div></div>' +
-      '<a class="caption" id="slide-caption" href="#/activity/' + esc(CLUB.heroSlides[0].activityId) + '"><div class="caption-kicker">' + esc(CLUB.heroSlides[0].kicker) + '</div><div class="caption-title serif">' + esc(CLUB.heroSlides[0].title) + '</div></a>' +
-      '<div class="dots" id="slide-dots">' + dots + '</div>' +
-      '<div class="wrap"><a class="btn" href="' + signupHref + '">报名参加</a>' + feature +
+    var quoteFrom = CLUB.quote.from ? '<div class="quote-from">' + esc(CLUB.quote.from) + '</div>' : ''
+    return '<div class="home-hero"><div class="home-copy"><h1 class="logo-hero"><picture><source srcset="' + esc(CLUB.logo) + '" type="image/webp"><img src="' + esc(CLUB.logoPng) + '" alt="' + esc(CLUB.name) + '"></picture></h1><div class="slogan serif">' + esc(CLUB.slogan) + '</div><div class="intro">' + esc(CLUB.intro) + '</div><a class="btn" href="' + signupHref + '">报名参加</a></div><div class="home-visual"><div class="swiper"><div class="track">' + slides + '</div></div><a class="caption" id="slide-caption" href="#/activity/' + esc(CLUB.heroSlides[0].activityId) + '"><div class="caption-kicker">' + esc(CLUB.heroSlides[0].kicker) + '</div><div class="caption-title serif">' + esc(CLUB.heroSlides[0].title) + '</div></a><div class="dots" id="slide-dots">' + dots + '</div></div></div>' +
+      '<div class="wrap">' + feature +
       '<div class="toc">' + entries + '</div>' +
-      '<div class="quote"><div class="quote-text serif">' + esc(CLUB.quote.text) + '</div><div class="quote-from">' + esc(CLUB.quote.from) + '</div></div>' +
+      '<div class="quote"><div class="quote-text serif">' + esc(CLUB.quote.text) + '</div>' + quoteFrom + '</div>' +
       '<div class="foot"><div class="logo-foot"><img src="' + esc(CLUB.logoPng) + '" alt=""></div><div class="foot-line">' + esc(CLUB.slogan) + '</div><a class="staff" href="#/admin">工作人员入口</a></div></div>'
   }
 
@@ -158,15 +154,10 @@
     var index = 0
     var timer = 0
     function apply(animate) {
-      var slide = track.querySelector('.slide')
-      if (!slide) return
-      var styles = getComputedStyle(track)
-      var gap = parseFloat(styles.columnGap || styles.gap || '0') || 0
-      var slideW = slide.getBoundingClientRect().width
-      var step = slideW + gap
-      var pad = (swiper.clientWidth - slideW) / 2
-      track.style.transition = animate ? 'transform .65s cubic-bezier(.22,.61,.36,1)' : 'none'
-      track.style.transform = 'translate3d(' + (pad - index * step) + 'px,0,0)'
+      var width = swiper.clientWidth
+      if (!width) return
+      track.style.transition = animate ? 'transform .8s cubic-bezier(.22,.61,.36,1)' : 'none'
+      track.style.transform = 'translate3d(' + (-index * width) + 'px,0,0)'
       var item = CLUB.heroSlides[index]
       var caption = document.getElementById('slide-caption')
       if (caption && item) {
@@ -212,7 +203,7 @@
   function renderActivities() {
     var list = activities()
     if (!list.length) {
-      return notice() + emptyBlock('还没有排期', '新的一场写进 js/data.js 后，会出现在这里。')
+      return emptyBlock('还没有排期', '新的一场确定后，会出现在这里。')
     }
     var rows = list.map(function (item) {
       var link = item.status === 'open'
@@ -220,7 +211,7 @@
         : ''
       return '<div class="row" data-href="#/activity/' + esc(item.id) + '"><div class="date"><div class="day serif">' + esc(item.day) + '</div><div class="month">' + esc(item.month) + '</div></div><div class="main"><div class="top"><span class="status ' + esc(item.status) + '">' + esc(item.statusText) + '</span><span class="time">' + esc(item.weekday) + ' ' + esc(item.time) + '</span></div><div class="theme serif">' + esc(item.theme) + '</div><div class="book-line">' + esc(item.book) + ' · ' + esc(item.author) + '</div><div class="loc">' + esc(item.location) + '</div>' + link + '</div></div>'
     }).join('')
-    return notice() + '<div class="wrap"><div class="lede">' + esc(CLUB.activitiesIntro) + '</div>' + rows + '<a class="btn" href="#/signup">报名参加</a></div>'
+    return '<div class="wrap page-top"><div class="lede">' + esc(CLUB.activitiesIntro) + '</div>' + rows + '<a class="btn" href="#/signup">报名参加</a></div>'
   }
 
   function renderActivity(route) {
@@ -263,7 +254,7 @@
       return '<div class="value"><div class="value-no">0' + (index + 1) + '</div><div><div class="value-title serif">' + esc(item.title) + '</div><div class="value-text">' + esc(item.text) + '</div></div></div>'
     }).join('')
     var story = culture.story.map(function (para) { return '<p class="story">' + esc(para) + '</p>' }).join('')
-    return notice() + '<div class="wrap"><div class="eyebrow-page">' + esc(CLUB.companyName) + '</div><h1 class="h1 serif">' + esc(culture.headline) + '</h1><div class="lede">' + esc(culture.lede) + '</div>' +
+    return '<div class="wrap page-top"><div class="eyebrow-page">' + esc(CLUB.companyName) + '</div><h1 class="h1 serif">' + esc(culture.headline) + '</h1><div class="lede">' + esc(culture.lede) + '</div>' +
       '<div class="mission"><div class="kicker">使命</div><div class="mission-text serif">' + esc(culture.mission) + '</div></div>' +
       '<div class="vision"><div class="kicker">愿景</div><div class="vision-text">' + esc(culture.vision) + '</div></div>' +
       '<div class="kicker block-kicker">价值</div>' + values +
@@ -273,7 +264,7 @@
 
   function renderGallery() {
     var photos = CLUB.gallery || []
-    if (!photos.length) return notice() + emptyBlock('相册还是空的', '把照片放进 js/data.js 的 gallery。')
+    if (!photos.length) return emptyBlock('相册还是空的', '照片还在整理。')
     var left = []
     var right = []
     photos.forEach(function (item, index) {
@@ -281,13 +272,13 @@
       if (index % 2 === 0) left.push(html)
       else right.push(html)
     })
-    return notice() + '<div class="wrap"><div class="lede">' + esc(CLUB.galleryIntro) + '</div><div class="grid"><div class="col">' + left.join('') + '</div><div class="col">' + right.join('') + '</div></div><a class="btn" href="#/signup">报名参加</a></div>'
+    return '<div class="wrap page-top"><div class="lede">' + esc(CLUB.galleryIntro) + '</div><div class="grid"><div class="col">' + left.join('') + '</div><div class="col">' + right.join('') + '</div></div><a class="btn" href="#/signup">报名参加</a></div>'
   }
 
   function renderSignup(route) {
     var open = openActivities()
     if (!open.length) {
-      return notice() + emptyBlock('眼下没有开放的场次', '日程还在排。你可以先看看已经写好的活动。') + '<div class="wrap"><a class="btn" href="#/activities">去看活动</a></div>'
+      return emptyBlock('眼下没有开放的场次', '日程还在排。你可以先看看已经写好的活动。') + '<div class="wrap"><a class="btn" href="#/activities">去看活动</a></div>'
     }
     var selected = route.query.get('activity') || ''
     if (!open.some(function (item) { return item.id === selected })) selected = ''
@@ -298,9 +289,7 @@
     var chips = CLUB.sources.map(function (item) {
       return '<button type="button" class="chip" data-action="source" data-value="' + esc(item) + '">' + esc(item) + '</button>'
     }).join('')
-    var remoteNote = api.isRemote() ? '' : '<div class="notice">网页演示：报名保存在这台浏览器里，不会上传服务器。</div>'
-    return notice() + remoteNote +
-      '<form class="wrap" id="signup-form">' +
+    return '<form class="wrap page-top" id="signup-form">' +
       '<h1 class="h1 serif">留下你的座位</h1><div class="lede">填一份很短的表。我们只在活动前打电话确认，不会把信息公开展示。</div>' +
       '<div class="field" id="field-activityId"><div class="label">选择场次</div>' + choices + '<input type="hidden" name="activityId" value="' + esc(selected) + '"><div class="err" data-err="activityId"></div></div>' +
       fieldInput('name', '姓名', '怎么称呼你', 'text', 20) +
@@ -419,9 +408,8 @@
       return '<section class="sec"><h2 class="serif">' + esc(section.heading) + '</h2>' +
         section.paragraphs.map(function (para) { return '<p>' + esc(para) + '</p>' }).join('') + '</section>'
     }).join('')
-    var extra = CLUB.showPlaceholderNotice ? '<div class="notice">联系邮箱仍是示例，请在 js/data.js 的 privacy.contactEmail 中替换。</div>' : ''
-    return '<div class="wrap"><div class="kicker">' + esc(CLUB.name) + '</div><h1 class="h1 serif">' + esc(privacy.title) + '</h1><div class="updated">更新于 ' + esc(privacy.updated) + '</div>' + extra + sections +
-      '<div class="mail-label">联系邮箱</div><div class="mail">' + esc(privacy.contactEmail) + '</div><div class="mail-hint">示例地址，上线前请替换</div></div>'
+    return '<div class="wrap page-top"><div class="kicker">' + esc(CLUB.name) + '</div><h1 class="h1 serif">' + esc(privacy.title) + '</h1><div class="updated">更新于 ' + esc(privacy.updated) + '</div>' + sections +
+      '<div class="mail-label">联系邮箱</div><div class="mail">' + esc(privacy.contactEmail) + '</div></div>'
   }
 
   function renderAdmin(route) {
@@ -451,9 +439,7 @@
       return
     }
     if (!me.isAdmin) {
-      main.innerHTML = emptyBlock('仅工作人员可查看', me.mock
-        ? '当前是本地演示，且没有打开管理员预览。请在 js/data.js 把 devPreviewAsAdmin 设为 true。'
-        : '当前账号不在工作人员名单里。')
+      main.innerHTML = emptyBlock('仅工作人员可查看', '这份名单不对来宾开放。')
       return
     }
     if (res && !res.ok) {
@@ -471,7 +457,7 @@
     }).join('')
     var empty = list.length ? '' : emptyBlock('还没有报名', '有人提交之后，名字和电话会出现在这里。')
     main.innerHTML = '<div class="wrap">' +
-      (me.mock ? '<div class="mock">当前是本地演示。名单来自这台浏览器里提交的报名，尚未连接服务器。</div>' : '') +
+      '' +
       '<div class="head-row"><div><div class="count serif">' + esc((res && res.total) || 0) + '</div><div class="count-label">条报名</div></div><button type="button" class="export" data-action="export" data-activity="' + esc(activityId) + '">导出表格</button></div>' +
       '<div class="filters">' + chips + '</div>' +
       (res && res.truncated ? '<div class="trunc">这里显示最近 200 条。导出的表格会包含当前筛选下的记录。</div>' : '') +

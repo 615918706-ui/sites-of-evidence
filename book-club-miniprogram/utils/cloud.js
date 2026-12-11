@@ -160,7 +160,7 @@ function call(action, data) {
   if (club.useMock) return Promise.resolve(dispatchMock(action, data || {}))
   return new Promise(function (resolve) {
     if (!wx.cloud || !wx.cloud.callFunction) {
-      resolve({ ok: false, code: 'NO_CLOUD', message: '当前基础库不支持云开发。可在 config/club.js 打开 useMock 进行预览。' })
+      resolve({ ok: false, code: 'NO_CLOUD', message: '暂时无法提交，请稍后再试。' })
       return
     }
     wx.cloud.callFunction({
@@ -174,7 +174,7 @@ function call(action, data) {
         resolve({
           ok: false,
           code: 'CALL_FAIL',
-          message: '云函数调用失败。请确认已部署 bookclub，或暂时把 useMock 设为 true。',
+          message: '暂时无法提交，请稍后再试。',
         })
       },
     })

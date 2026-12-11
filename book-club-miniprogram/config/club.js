@@ -29,11 +29,11 @@ module.exports = {
   nameEn: 'Reading Club',
   companyName: '听萍气和读书会',
   slogan: '把一天的光，留给一本书。',
-  eyebrow: 'Reading Club',
+  eyebrow: '',
   logo: '/assets/brand/logo.png',
 
-  showPlaceholderNotice: true,
-  placeholderNotice: '品牌已换成听萍气和。场次、地址与部分句子仍可在 config/club.js 中替换。',
+  showPlaceholderNotice: false,
+  placeholderNotice: '',
 
   cloudEnvId: '',
   cloudFunctionName: 'bookclub',
@@ -70,15 +70,15 @@ module.exports = {
 
   quote: {
     text: '阅读是一次缓慢的相遇。',
-    from: '示例题词',
+    from: '',
   },
 
   heroSlides: [
-    { id: 'slide-scroll', src: photos.scroll, kicker: '卷', title: '听萍气和', activityId: 'slow-spring' },
-    { id: 'slide-figure', src: photos.figure, kicker: '光', title: '一页之间', activityId: 'winter-room' },
-    { id: 'slide-hall', src: photos.hall, kicker: '室', title: '把光留在纸上', activityId: 'photo-seeing' },
-    { id: 'slide-door', src: photos.door, kicker: '门', title: '进来坐一会儿', activityId: 'slow-spring' },
-    { id: 'slide-detail', src: photos.detail, kicker: '墨', title: '字还温着', activityId: 'unsent-letter' },
+    { id: 'slide-scroll', src: photos.scroll, kicker: '卷', title: '听萍气和', activityId: 'slow-spring', focus: 'center 58%' },
+    { id: 'slide-figure', src: photos.figure, kicker: '光', title: '一页之间', activityId: 'winter-room', focus: 'center 78%' },
+    { id: 'slide-hall', src: photos.hall, kicker: '室', title: '把光留在纸上', activityId: 'photo-seeing', focus: 'center 62%' },
+    { id: 'slide-door', src: photos.door, kicker: '门', title: '进来坐一会儿', activityId: 'slow-spring', focus: 'center 48%' },
+    { id: 'slide-detail', src: photos.detail, kicker: '墨', title: '字还温着', activityId: 'unsent-letter', focus: 'center 70%' },
   ],
 
   gallery: [
@@ -98,7 +98,7 @@ module.exports = {
       date: '2027-01-16',
       time: '14:00–16:30',
       location: '听萍书室 · 光廊',
-      address: '示例地址，请替换为真实街道',
+      address: '',
       status: 'open',
       capacity: 18,
       cover: photos.figure,
@@ -118,7 +118,7 @@ module.exports = {
       date: '2027-04-17',
       time: '14:00–16:30',
       location: '听萍书室 · 光廊',
-      address: '示例地址，请替换为真实街道',
+      address: '',
       status: 'open',
       capacity: 18,
       cover: photos.scroll,
@@ -138,7 +138,7 @@ module.exports = {
       date: '2027-05-15',
       time: '14:00–16:30',
       location: '听萍书室 · 光廊',
-      address: '示例地址，请替换为真实街道',
+      address: '',
       status: 'open',
       capacity: 16,
       cover: photos.hall,
@@ -158,7 +158,7 @@ module.exports = {
       date: '2026-11-21',
       time: '14:00–16:30',
       location: '听萍书室 · 光廊',
-      address: '示例地址，请替换为真实街道',
+      address: '',
       status: 'ended',
       capacity: 16,
       cover: photos.detail,
@@ -196,7 +196,7 @@ module.exports = {
     ],
     story: [
       '听萍气和从一张桌子开始。没有讲台，座位之间没有主次。茶是热的，书可以慢半拍。',
-      '窗边的卷、门前的光、纸上的小人，都是这场聚会的样子。日程与地址仍可替换，名称与标识以品牌为准。',
+      '窗边的卷、门前的光、纸上的小人，都是这场聚会的样子。',
     ],
   },
 
@@ -229,7 +229,7 @@ module.exports = {
         heading: '存在哪里，保留多久',
         paragraphs: [
           '正式环境中，报名记录保存在微信云开发数据库，由云函数写入。建议将数据库权限设为所有用户不可读写。',
-          '我们会在对应活动结束满 12 个月后删除该场报名，或在你来信要求删除时删除。本地模拟模式下，记录只存在你这台设备的小程序缓存里。',
+          '我们会在对应活动结束满 12 个月后删除该场报名，或在你来信要求删除时删除。',
         ],
       },
       {
@@ -242,7 +242,7 @@ module.exports = {
       {
         heading: '联系我们',
         paragraphs: [
-          '隐私相关事宜请写到下面的邮箱。这是示例地址，上线前务必换成可以收信的真实邮箱，并与微信公众平台《用户隐私保护指引》里的联系方式一致。',
+          '隐私相关事宜，请来信。',
         ],
       },
     ],

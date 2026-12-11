@@ -1,8 +1,6 @@
 <view class="page">
   <nav-bar title="报名" background="#FEF3D5" />
   <privacy-popup />
-  <view class="notice" wx:if="{{showNotice}}">{{notice}}</view>
-  <view class="notice" wx:if="{{useMock}}">本地模拟已开启：报名保存在这台设备上，不会写入云数据库。</view>
 
   <view class="wrap" wx:if="{{openList.length}}">
     <view class="h1 serif">留下你的座位</view>

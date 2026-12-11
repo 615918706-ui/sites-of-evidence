@@ -4,7 +4,6 @@
     <view class="kicker">{{name}}</view>
     <view class="h1 serif">{{privacy.title}}</view>
     <view class="updated">更新于 {{privacy.updated}}</view>
-    <view class="notice inline" wx:if="{{showNotice}}">联系邮箱仍是示例，请在 config/club.js 的 privacy.contactEmail 中替换。</view>
 
     <view class="sec" wx:for="{{privacy.sections}}" wx:key="heading">
       <view class="h serif">{{item.heading}}</view>
