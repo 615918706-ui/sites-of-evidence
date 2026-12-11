@@ -1,0 +1,29 @@
+.empty {
+  padding: 120rpx 56rpx 40rpx;
+  text-align: center;
+}
+
+.rule {
+  width: 48rpx;
+  height: 2rpx;
+  margin: 0 auto 28rpx;
+  background: #DD7913;
+}
+
+.title {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+  font-size: 36rpx;
+  line-height: 1.45;
+  color: #15100C;
+}
+
+.desc {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  line-height: 1.75;
+  color: #8A6A45;
+}
+
+.slot {
+  margin-top: 8rpx;
+}

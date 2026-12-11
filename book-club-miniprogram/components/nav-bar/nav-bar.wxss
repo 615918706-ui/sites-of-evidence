@@ -1,0 +1,43 @@
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 40;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.side {
+  width: 88rpx;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  position: absolute;
+  left: 160rpx;
+  right: 160rpx;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Songti SC", serif;
+  font-size: 32rpx;
+  color: #15100C;
+}
+
+.back {
+  width: 18rpx;
+  height: 18rpx;
+  margin-left: 8rpx;
+  border-left: 4rpx solid #15100C;
+  border-bottom: 4rpx solid #15100C;
+  transform: rotate(45deg);
+}

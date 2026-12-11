@@ -1,0 +1,11 @@
+<view class="nav" style="background: {{background}};">
+  <view style="height: {{statusBarHeight}}px;"></view>
+  <view class="row" style="height: {{navBarHeight}}px;">
+    <view class="side" bindtap="onBack">
+      <view wx:if="{{showBack}}" class="back"></view>
+    </view>
+    <view class="title">{{title}}</view>
+    <view class="side"></view>
+  </view>
+</view>
+<view style="height: {{statusBarHeight + navBarHeight}}px;"></view>

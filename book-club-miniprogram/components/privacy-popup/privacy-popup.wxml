@@ -1,0 +1,19 @@
+<view class="mask" wx:if="{{show}}" catchtouchmove="noop">
+  <view class="panel">
+    <view class="title">用户隐私保护提示</view>
+    <view class="body">
+      为完成活动报名，我们会保存你填写的姓名与手机号。请先阅读并同意
+      <text class="link" bindtap="openContract">《用户隐私保护指引》</text>
+      。
+    </view>
+    <view class="actions">
+      <button class="ghost" bindtap="onDisagree">拒绝</button>
+      <button
+        id="agree-btn"
+        class="solid"
+        open-type="agreePrivacyAuthorization"
+        bindagreeprivacyauthorization="onAgree"
+      >同意</button>
+    </view>
+  </view>
+</view>

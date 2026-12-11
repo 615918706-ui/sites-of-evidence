@@ -1,0 +1,147 @@
+page {
+  background-color: #FDFAF5;
+  background-image: url('/assets/brand/paper.png');
+  background-repeat: repeat;
+  color: #15100C;
+  font-family: "DengXian", "等线", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+view,
+text,
+input,
+textarea,
+button,
+image,
+swiper,
+swiper-item {
+  box-sizing: border-box;
+}
+
+button {
+  padding: 0;
+  margin: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  border-radius: 0;
+}
+
+button::after {
+  border: none;
+}
+
+.serif {
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Songti SC", "STSong", serif;
+  font-weight: normal;
+}
+
+.fangsong {
+  font-family: "FangSong", "STFangsong", "仿宋", "Songti SC", serif;
+}
+
+.page {
+  min-height: 100vh;
+  background-color: transparent;
+}
+
+.wrap {
+  padding: 8rpx 40rpx 88rpx;
+}
+
+.notice {
+  margin: 8rpx 40rpx 0;
+  padding: 18rpx 24rpx;
+  background: rgba(166, 132, 86, 0.14);
+  color: #6B5344;
+  font-size: 22rpx;
+  line-height: 1.65;
+  border-radius: 16rpx;
+}
+
+.notice + .notice {
+  margin-top: 12rpx;
+}
+
+.kicker,
+.section-label {
+  font-size: 22rpx;
+  letter-spacing: 6rpx;
+  color: #DD7913;
+}
+
+.section-label {
+  margin: 64rpx 0 24rpx;
+  color: #8A6A45;
+}
+
+.h1 {
+  margin-top: 18rpx;
+  font-size: 64rpx;
+  line-height: 1.22;
+}
+
+.lede, .intro, .para, .story, .summary, .vision-text, .value-text {
+  font-family: "FangSong", "STFangsong", "仿宋", "Songti SC", serif;
+}
+
+.lede {
+  margin-top: 24rpx;
+  color: #5C4632;
+  font-size: 28rpx;
+  line-height: 1.85;
+}
+
+.btn,
+.btn-ghost {
+  margin-top: 36rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  letter-spacing: 6rpx;
+}
+
+.btn {
+  background: #DD7913;
+  color: #3A2412;
+}
+
+.btn-ghost {
+  color: #DD7913;
+  border: 2rpx solid #E8D3A4;
+  line-height: 92rpx;
+}
+
+.btn.disabled {
+  opacity: 0.45;
+}
+
+.pressed {
+  opacity: 0.72;
+}
+
+.loading {
+  padding: 180rpx 48rpx;
+  text-align: center;
+  color: #8A6A45;
+  font-size: 24rpx;
+  letter-spacing: 4rpx;
+}
+
+.loading-mark {
+  width: 40rpx;
+  height: 4rpx;
+  margin: 0 auto 22rpx;
+  background: #DD7913;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}

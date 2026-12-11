@@ -1,0 +1,17 @@
+<view class="page">
+  <nav-bar title="隐私说明" showBack="{{true}}" background="#FDFAF5" />
+  <view class="wrap">
+    <view class="kicker">{{name}}</view>
+    <view class="h1 serif">{{privacy.title}}</view>
+    <view class="updated">更新于 {{privacy.updated}}</view>
+
+    <view class="sec" wx:for="{{privacy.sections}}" wx:key="heading">
+      <view class="h serif">{{item.heading}}</view>
+      <view class="p" wx:for="{{item.paragraphs}}" wx:for-item="para" wx:key="*this">{{para}}</view>
+    </view>
+
+    <view class="mail-label">联系邮箱</view>
+    <view class="mail" bindtap="onCopyMail">{{privacy.contactEmail}}</view>
+    <view class="mail-hint">点按可复制</view>
+  </view>
+</view>

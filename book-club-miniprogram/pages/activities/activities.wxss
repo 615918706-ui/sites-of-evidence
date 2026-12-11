@@ -1,0 +1,80 @@
+.lede {
+  padding-top: 12rpx;
+}
+
+.row {
+  display: flex;
+  padding: 40rpx 0;
+  border-bottom: 1rpx solid #E8D3A4;
+}
+
+.row:first-of-type {
+  margin-top: 12rpx;
+}
+
+.date {
+  width: 132rpx;
+  padding-top: 8rpx;
+}
+
+.day {
+  font-size: 56rpx;
+  line-height: 1;
+}
+
+.month {
+  margin-top: 10rpx;
+  color: #8A6A45;
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+}
+
+.status {
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+  color: #8A6A45;
+}
+
+.status.open {
+  color: #DD7913;
+}
+
+.time {
+  margin-left: 16rpx;
+  color: #8A6A45;
+  font-size: 22rpx;
+}
+
+.theme {
+  margin-top: 12rpx;
+  font-size: 40rpx;
+  line-height: 1.35;
+}
+
+.book,
+.loc {
+  margin-top: 8rpx;
+  color: #8A6A45;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.signup {
+  display: inline-block;
+  margin-top: 18rpx;
+  padding-bottom: 4rpx;
+  border-bottom: 1rpx solid #DD7913;
+  color: #DD7913;
+  font-size: 24rpx;
+  letter-spacing: 4rpx;
+}
