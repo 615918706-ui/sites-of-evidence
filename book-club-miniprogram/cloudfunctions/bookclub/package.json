@@ -1,7 +1,7 @@
 {
   "name": "bookclub",
   "version": "1.0.0",
-  "description": "听萍气和读书会报名、查询与导出",
+  "description": "昕萍气和读书会报名、查询与导出",
   "main": "index.js",
   "dependencies": {
     "wx-server-sdk": "~3.0.4"

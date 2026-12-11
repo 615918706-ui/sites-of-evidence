@@ -1,5 +1,5 @@
 /**
- * 听萍气和读书会 · 唯一内容配置
+ * 昕萍气和读书会 · 唯一内容配置
  *
  * 换名称、口号、活动、文化文案、照片，优先只改这个文件。
  *
@@ -16,8 +16,8 @@
  * - 在 cloudfunctions/bookclub/config.js 填入管理员 openid 并重新部署
  */
 
-// 业主文稿写「昕萍气和」，标识为「听萍气和」。改这一处即可全站切换。
-var clubName = '听萍气和'
+// 会名。改这一处即可全站切换。
+var clubName = '昕萍气和'
 
 var photos = {
   scroll: '/assets/photos/01.jpg',

@@ -3,8 +3,6 @@
 
   <view class="wrap head">
     <image class="logo" src="/assets/brand/logo.png" mode="widthFix" />
-    <view class="slogan serif">{{slogan}}</view>
-    <view class="intro">{{intro}}</view>
   </view>
 
   <swiper
@@ -39,6 +37,8 @@
   </view>
 
   <view class="wrap">
+    <view class="slogan serif">{{slogan}}</view>
+    <view class="intro">{{intro}}</view>
     <view class="btn" hover-class="pressed" hover-stay-time="80" bindtap="signupNext">报名参加</view>
 
     <view class="block" wx:if="{{next}}">

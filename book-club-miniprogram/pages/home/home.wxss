@@ -10,11 +10,11 @@
 }
 
 .logo {
-  width: 100%;
-  margin-top: 28rpx;
+  width: 58%;
+  margin-top: 8rpx;
 }
 .logo-foot {
-  width: 78%;
+  width: 46%;
   margin-bottom: 12rpx;
 }
 

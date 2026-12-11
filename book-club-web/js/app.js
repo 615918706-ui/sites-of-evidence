@@ -119,6 +119,7 @@
     tabbar.hidden = !tab
     appEl.classList.toggle('has-tab', !!tab)
     appEl.classList.toggle('has-back', !tab)
+    appEl.classList.toggle('is-home', route.name === 'home')
     appEl.classList.toggle('has-dock', route.name === 'activity')
     document.querySelectorAll('.desk-nav a[data-tab]').forEach(function (link) {
       link.classList.toggle('active', link.getAttribute('data-tab') === tab)
@@ -152,7 +153,7 @@
     }
     var signupHref = next ? '#/signup?activity=' + encodeURIComponent(next.id) : '#/signup'
     var quoteFrom = CLUB.quote.from ? '<div class="quote-from">' + esc(CLUB.quote.from) + '</div>' : ''
-    return '<div class="home-hero"><div class="home-copy"><h1 class="logo-hero"><picture><source srcset="' + esc(CLUB.logo) + '" type="image/webp"><img src="' + esc(CLUB.logoPng) + '" alt="' + esc(CLUB.name) + '"></picture></h1><div class="slogan serif">' + esc(CLUB.slogan) + '</div><div class="intro">' + esc(CLUB.intro) + '</div><a class="btn" href="' + signupHref + '">报名参加</a></div><div class="home-visual"><div class="swiper"><div class="track">' + slides + '</div></div><a class="caption" id="slide-caption" href="#/activity/' + esc(CLUB.heroSlides[0].activityId) + '"><div class="caption-kicker">' + esc(CLUB.heroSlides[0].kicker) + '</div><div class="caption-title serif">' + esc(CLUB.heroSlides[0].title) + '</div></a><div class="dots" id="slide-dots">' + dots + '</div></div></div>' +
+    return '<div class="home-hero"><h1 class="logo-hero"><picture><source srcset="' + esc(CLUB.logo) + '" type="image/webp"><img src="' + esc(CLUB.logoPng) + '" alt="' + esc(CLUB.name) + '"></picture></h1><div class="home-visual"><div class="swiper"><div class="track">' + slides + '</div></div><a class="caption" id="slide-caption" href="#/activity/' + esc(CLUB.heroSlides[0].activityId) + '"><div class="caption-kicker">' + esc(CLUB.heroSlides[0].kicker) + '</div><div class="caption-title serif">' + esc(CLUB.heroSlides[0].title) + '</div></a><div class="dots" id="slide-dots">' + dots + '</div></div><div class="home-copy"><div class="slogan serif">' + esc(CLUB.slogan) + '</div><div class="intro">' + esc(CLUB.intro) + '</div><a class="btn" href="' + signupHref + '">报名参加</a></div></div>' +
       '<div class="wrap">' + feature +
       '<div class="toc">' + entries + '</div>' +
       '<div class="quote"><div class="quote-text serif">' + esc(CLUB.quote.text) + '</div>' + quoteFrom + '</div>' +

@@ -1,4 +1,4 @@
-/* 听萍气和 · 1rem = 100rpx。手机随屏宽伸缩，平板与桌面放宽栏宽。 */
+/* 昕萍气和 · 1rem = 100rpx。手机随屏宽伸缩，平板与桌面放宽栏宽。 */
 html {
   font-size: calc(min(100vw, 430px) / 7.5);
   --col: min(100%, 430px);
@@ -737,16 +737,21 @@ a { color: inherit; }
   50% { opacity: 1; }
 }
 
+.app.is-home .nav { display: none; }
 .logo-hero {
-  margin: 0.48rem 0.28rem 0.12rem;
+  width: 58%;
+  max-width: 232px;
+  margin: 0.36rem 0.4rem 0;
 }
 .logo-hero img, .logo-foot img {
   width: 100%;
   height: auto;
   display: block;
 }
+.home-visual .swiper { margin-top: 0.28rem; }
 .logo-foot {
-  width: 78%;
+  width: 46%;
+  max-width: 188px;
   margin: 0.72rem 0 0.12rem;
 }
 .eyebrow.en {
@@ -757,7 +762,7 @@ a { color: inherit; }
 }
 
 @media (min-width: 768px) {
-  .logo-hero { margin-top: 0.64rem; }
+  .logo-hero { margin-top: 28px; max-width: 220px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -801,7 +806,7 @@ a { color: inherit; }
     padding: 22px 0 16px;
     background: rgba(254, 243, 213, 0.94);
   }
-  .desk-logo img { height: 48px; width: auto; display: block; }
+  .desk-logo img { height: 36px; width: auto; display: block; }
   .desk-links { display: flex; align-items: center; gap: 2px; }
   .desk-links a {
     text-decoration: none;
@@ -829,7 +834,9 @@ a { color: inherit; }
   }
   .home-copy { padding: 0 0 8px; }
   .home-visual .swiper { margin-top: 0; }
-  .logo-hero { max-width: 540px; margin-top: 12px; }
+  .logo-hero { display: none; }
+  .home-copy { grid-column: 1; grid-row: 1; }
+  .home-visual { grid-column: 2; grid-row: 1; }
   .slogan { font-size: 30px; line-height: 1.45; margin-top: 28px; }
   .intro { font-size: 18px; line-height: 2; max-width: 28em; }
   .home-copy .btn {
