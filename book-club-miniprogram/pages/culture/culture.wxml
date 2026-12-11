@@ -1,5 +1,5 @@
 <view class="page">
-  <nav-bar title="文化" background="#F3EEE6" />
+  <nav-bar title="文化" background="#FEF3D5" />
   <view class="notice" wx:if="{{showNotice}}">{{notice}}</view>
   <view class="wrap">
     <view class="eyebrow">{{companyName}}</view>

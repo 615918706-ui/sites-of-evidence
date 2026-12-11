@@ -11,16 +11,16 @@
     "pages/admin/admin"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#F3EEE6",
+    "navigationBarBackgroundColor": "#FEF3D5",
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "拾光读书会",
-    "backgroundColor": "#F3EEE6",
+    "navigationBarTitleText": "听萍气和读书会",
+    "backgroundColor": "#FEF3D5",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#9A8F86",
-    "selectedColor": "#3A2E28",
-    "backgroundColor": "#FBF8F4",
+    "color": "#A08A62",
+    "selectedColor": "#DD7913",
+    "backgroundColor": "#FFF9EC",
     "borderStyle": "white",
     "list": [
       {

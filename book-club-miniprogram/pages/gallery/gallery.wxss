@@ -24,7 +24,7 @@
   height: 300rpx;
   display: block;
   border-radius: 20rpx;
-  background: #E4D9CC;
+  background: #E8D3A4;
 }
 
 .photo.tall {
@@ -33,7 +33,7 @@
 
 .cap {
   padding: 14rpx 4rpx 24rpx;
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 22rpx;
   letter-spacing: 2rpx;
 }

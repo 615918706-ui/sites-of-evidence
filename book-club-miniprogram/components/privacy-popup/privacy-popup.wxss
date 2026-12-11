@@ -15,21 +15,21 @@
 .panel {
   width: 100%;
   padding: 48rpx 40rpx 36rpx;
-  background: #FBF8F4;
+  background: #FFF9EC;
   border-radius: 28rpx;
 }
 
 .title {
   font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
   font-size: 36rpx;
-  color: #2C261F;
+  color: #15100C;
 }
 
 .body {
   margin-top: 20rpx;
   font-size: 26rpx;
   line-height: 1.75;
-  color: #5E564E;
+  color: #5C4632;
 }
 
 .link {
@@ -54,14 +54,14 @@
 
 .ghost {
   margin-right: 16rpx;
-  color: #5E564E;
-  border: 2rpx solid #E4D9CC;
+  color: #5C4632;
+  border: 2rpx solid #E8D3A4;
   background: transparent;
 }
 
 .solid {
-  color: #F6F1EA;
-  background: #3A2E28;
+  color: #FEF3D5;
+  background: #DD7913;
 }
 
 button::after {

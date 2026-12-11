@@ -5,7 +5,7 @@
 .row {
   display: flex;
   padding: 40rpx 0;
-  border-bottom: 1rpx solid #E4D9CC;
+  border-bottom: 1rpx solid #E8D3A4;
 }
 
 .row:first-of-type {
@@ -24,7 +24,7 @@
 
 .month {
   margin-top: 10rpx;
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 22rpx;
   letter-spacing: 2rpx;
 }
@@ -42,16 +42,16 @@
 .status {
   font-size: 22rpx;
   letter-spacing: 2rpx;
-  color: #8C8178;
+  color: #8A6A45;
 }
 
 .status.open {
-  color: #A68456;
+  color: #DD7913;
 }
 
 .time {
   margin-left: 16rpx;
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 22rpx;
 }
 
@@ -64,7 +64,7 @@
 .book,
 .loc {
   margin-top: 8rpx;
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 24rpx;
   line-height: 1.6;
 }
@@ -73,8 +73,8 @@
   display: inline-block;
   margin-top: 18rpx;
   padding-bottom: 4rpx;
-  border-bottom: 1rpx solid #3A2E28;
-  color: #3A2E28;
+  border-bottom: 1rpx solid #DD7913;
+  color: #DD7913;
   font-size: 24rpx;
   letter-spacing: 4rpx;
 }

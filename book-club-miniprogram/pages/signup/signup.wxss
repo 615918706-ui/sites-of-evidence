@@ -14,23 +14,23 @@
 
 .label {
   margin-bottom: 14rpx;
-  color: #5E564E;
+  color: #5C4632;
   font-size: 24rpx;
   letter-spacing: 2rpx;
 }
 
 .count {
-  color: #B3A79C;
+  color: #A68456;
   font-size: 22rpx;
 }
 
 .input,
 .textarea {
   width: 100%;
-  background: #FBF8F4;
-  border: 2rpx solid #E4D9CC;
+  background: #FFF9EC;
+  border: 2rpx solid #E8D3A4;
   border-radius: 18rpx;
-  color: #2C261F;
+  color: #15100C;
   font-size: 30rpx;
 }
 
@@ -47,7 +47,7 @@
 
 .input.focus,
 .textarea.focus {
-  border-color: #3A2E28;
+  border-color: #DD7913;
 }
 
 .input.bad,
@@ -56,13 +56,13 @@
 }
 
 .ph {
-  color: #B7A99E;
+  color: #C4A36A;
   font-size: 30rpx;
 }
 
 .hint {
   margin-top: 10rpx;
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 22rpx;
   line-height: 1.6;
 }
@@ -76,19 +76,19 @@
 .choice {
   margin-bottom: 16rpx;
   padding: 24rpx 28rpx;
-  background: #FBF8F4;
-  border: 2rpx solid #E4D9CC;
+  background: #FFF9EC;
+  border: 2rpx solid #E8D3A4;
   border-radius: 20rpx;
 }
 
 .choice.on {
-  border-color: #3A2E28;
-  background: #F7F1E8;
+  border-color: #DD7913;
+  background: #F6E4D2;
 }
 
 .choice-date,
 .choice-book {
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 22rpx;
   line-height: 1.55;
 }
@@ -110,9 +110,9 @@
   line-height: 68rpx;
   text-align: center;
   border-radius: 50%;
-  border: 2rpx solid #E4D9CC;
-  background: #FBF8F4;
-  color: #3A2E28;
+  border: 2rpx solid #E8D3A4;
+  background: #FFF9EC;
+  color: #DD7913;
   font-size: 36rpx;
 }
 
@@ -131,16 +131,16 @@
   margin: 0 16rpx 16rpx 0;
   padding: 14rpx 26rpx;
   border-radius: 999rpx;
-  border: 2rpx solid #E4D9CC;
-  background: #FBF8F4;
-  color: #5E564E;
+  border: 2rpx solid #E8D3A4;
+  background: #FFF9EC;
+  color: #5C4632;
   font-size: 24rpx;
 }
 
 .chip.on {
-  background: #3A2E28;
-  border-color: #3A2E28;
-  color: #F6F1EA;
+  background: #DD7913;
+  border-color: #DD7913;
+  color: #FEF3D5;
 }
 
 .consent {
@@ -153,15 +153,15 @@
   height: 36rpx;
   margin-top: 6rpx;
   margin-right: 16rpx;
-  border: 2rpx solid #C4B5A5;
+  border: 2rpx solid #D7B56A;
   border-radius: 8rpx;
   flex-shrink: 0;
-  background: #FBF8F4;
+  background: #FFF9EC;
 }
 
 .box.on {
-  background: #3A2E28;
-  border-color: #3A2E28;
+  background: #DD7913;
+  border-color: #DD7913;
 }
 
 .box.on::after {
@@ -170,14 +170,14 @@
   width: 16rpx;
   height: 8rpx;
   margin: 8rpx 0 0 8rpx;
-  border-left: 3rpx solid #F6F1EA;
-  border-bottom: 3rpx solid #F6F1EA;
+  border-left: 3rpx solid #FEF3D5;
+  border-bottom: 3rpx solid #FEF3D5;
   transform: rotate(-45deg);
 }
 
 .consent-text {
   flex: 1;
-  color: #5E564E;
+  color: #5C4632;
   font-size: 26rpx;
   line-height: 1.7;
 }

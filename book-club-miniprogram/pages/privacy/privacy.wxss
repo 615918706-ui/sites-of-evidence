@@ -4,7 +4,7 @@
 
 .updated {
   margin-top: 12rpx;
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 24rpx;
 }
 
@@ -23,14 +23,14 @@
 
 .p {
   margin-top: 16rpx;
-  color: #5E564E;
+  color: #5C4632;
   font-size: 28rpx;
   line-height: 1.85;
 }
 
 .mail-label {
   margin-top: 56rpx;
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 22rpx;
   letter-spacing: 4rpx;
 }
@@ -38,12 +38,12 @@
 .mail {
   margin-top: 12rpx;
   font-size: 32rpx;
-  color: #3A2E28;
+  color: #DD7913;
   text-decoration: underline;
 }
 
 .mail-hint {
   margin-top: 8rpx;
-  color: #B3A79C;
+  color: #A68456;
   font-size: 22rpx;
 }

@@ -1,5 +1,5 @@
 <view class="page">
-  <nav-bar title="报名" background="#F3EEE6" />
+  <nav-bar title="报名" background="#FEF3D5" />
   <privacy-popup />
   <view class="notice" wx:if="{{showNotice}}">{{notice}}</view>
   <view class="notice" wx:if="{{useMock}}">本地模拟已开启：报名保存在这台设备上，不会写入云数据库。</view>
@@ -62,7 +62,7 @@
       <view class="label">公司 / 职业</view>
       <input
         class="input {{focusField === 'company' ? 'focus' : ''}} {{errors.company ? 'bad' : ''}}"
-        placeholder="例如：拾光影像 · 摄影"
+        placeholder="例如：听萍书室 · 编辑"
         placeholder-class="ph"
         maxlength="40"
         data-field="company"

@@ -140,14 +140,14 @@
     }
     var signupHref = next ? '#/signup?activity=' + encodeURIComponent(next.id) : '#/signup'
     return notice() +
-      '<div class="wrap head"><div class="eyebrow">' + esc(CLUB.eyebrow) + '</div><div class="brand serif">' + esc(CLUB.name) + '</div><div class="slogan serif">' + esc(CLUB.slogan) + '</div><div class="intro">' + esc(CLUB.intro) + '</div></div>' +
+      '<div class="wrap head"><h1 class="logo-hero"><picture><source srcset="' + esc(CLUB.logo) + '" type="image/webp"><img src="' + esc(CLUB.logoPng) + '" alt="' + esc(CLUB.name) + '"></picture></h1><div class="eyebrow en">' + esc(CLUB.eyebrow) + '</div><div class="slogan serif">' + esc(CLUB.slogan) + '</div><div class="intro">' + esc(CLUB.intro) + '</div></div>' +
       '<div class="swiper"><div class="track">' + slides + '</div></div>' +
       '<a class="caption" id="slide-caption" href="#/activity/' + esc(CLUB.heroSlides[0].activityId) + '"><div class="caption-kicker">' + esc(CLUB.heroSlides[0].kicker) + '</div><div class="caption-title serif">' + esc(CLUB.heroSlides[0].title) + '</div></a>' +
       '<div class="dots" id="slide-dots">' + dots + '</div>' +
       '<div class="wrap"><a class="btn" href="' + signupHref + '">报名参加</a>' + feature +
       '<div class="toc">' + entries + '</div>' +
       '<div class="quote"><div class="quote-text serif">' + esc(CLUB.quote.text) + '</div><div class="quote-from">' + esc(CLUB.quote.from) + '</div></div>' +
-      '<div class="foot"><div class="foot-name serif">' + esc(CLUB.companyName) + '</div><div class="foot-line">' + esc(CLUB.slogan) + '</div><a class="staff" href="#/admin">工作人员入口</a></div></div>'
+      '<div class="foot"><div class="logo-foot"><img src="' + esc(CLUB.logoPng) + '" alt=""></div><div class="foot-line">' + esc(CLUB.slogan) + '</div><a class="staff" href="#/admin">工作人员入口</a></div></div>'
   }
 
   function initSwiper() {
@@ -305,7 +305,7 @@
       '<div class="field" id="field-activityId"><div class="label">选择场次</div>' + choices + '<input type="hidden" name="activityId" value="' + esc(selected) + '"><div class="err" data-err="activityId"></div></div>' +
       fieldInput('name', '姓名', '怎么称呼你', 'text', 20) +
       '<div class="field" id="field-phone"><div class="label">手机号</div><input class="input" name="phone" inputmode="numeric" maxlength="11" placeholder="11 位中国大陆手机号" autocomplete="tel"><div class="hint">' + esc(CLUB.phoneHint) + '</div><div class="err" data-err="phone"></div></div>' +
-      fieldInput('company', '公司 / 职业', '例如：拾光影像 · 摄影', 'text', 40) +
+      fieldInput('company', '公司 / 职业', '例如：听萍书室 · 编辑', 'text', 40) +
       '<div class="field" id="field-attendees"><div class="label">参加人数</div><div class="stepper"><button type="button" class="step" data-action="count" data-delta="-1">－</button><div class="step-num serif" id="attendee-num">1</div><button type="button" class="step" data-action="count" data-delta="1">＋</button></div><div class="hint">一次最多 ' + esc(CLUB.maxAttendees) + ' 人，含你自己。</div><div class="err" data-err="attendees"></div></div>' +
       '<div class="field" id="field-source"><div class="label">如何知道我们</div><div class="chips">' + chips + '</div><input type="hidden" name="source" value=""><div class="err" data-err="source"></div></div>' +
       '<div class="field" id="field-notes"><div class="label-row"><div class="label">备注</div><div class="count" id="notes-count">0/' + esc(CLUB.maxNotes) + '</div></div><textarea class="textarea" name="notes" maxlength="' + esc(CLUB.maxNotes) + '" placeholder="选填。饮食、同行人，或想提前说的话。"></textarea><div class="err" data-err="notes"></div></div>' +
@@ -513,6 +513,7 @@
     else if (route.name === 'success') html = renderSuccess(route)
     else if (route.name === 'privacy') html = renderPrivacy()
     main.innerHTML = html
+    Array.prototype.forEach.call(main.children, function (el) { el.classList.add('rise') })
     if (route.name === 'home') initSwiper()
     if (route.name === 'signup') bindSignup()
     if (route.name !== 'activity') appEl.classList.remove('has-dock')

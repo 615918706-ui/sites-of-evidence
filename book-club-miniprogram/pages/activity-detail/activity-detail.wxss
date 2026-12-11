@@ -7,7 +7,7 @@
   height: 560rpx;
   border-radius: 28rpx;
   overflow: hidden;
-  background: #E4D9CC;
+  background: #E8D3A4;
 }
 
 .hero-img {
@@ -23,11 +23,11 @@
 .status {
   font-size: 22rpx;
   letter-spacing: 4rpx;
-  color: #8C8178;
+  color: #8A6A45;
 }
 
 .status.open {
-  color: #A68456;
+  color: #DD7913;
 }
 
 .title {
@@ -38,7 +38,7 @@
 
 .summary {
   margin-top: 20rpx;
-  color: #5E564E;
+  color: #5C4632;
   font-size: 30rpx;
   line-height: 1.75;
 }
@@ -46,8 +46,8 @@
 .book {
   margin-top: 48rpx;
   padding: 32rpx 32rpx 32rpx 28rpx;
-  border-left: 4rpx solid #A68456;
-  background: #FBF8F4;
+  border-left: 4rpx solid #DD7913;
+  background: #FFF9EC;
   border-radius: 0 20rpx 20rpx 0;
 }
 
@@ -59,7 +59,7 @@
 
 .book-author {
   margin-top: 8rpx;
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 24rpx;
 }
 
@@ -70,16 +70,16 @@
 .meta-row {
   display: flex;
   padding: 22rpx 0;
-  border-top: 1rpx solid #E4D9CC;
+  border-top: 1rpx solid #E8D3A4;
 }
 
 .meta-row:last-child {
-  border-bottom: 1rpx solid #E4D9CC;
+  border-bottom: 1rpx solid #E8D3A4;
 }
 
 .meta-k {
   width: 96rpx;
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 24rpx;
 }
 
@@ -91,7 +91,7 @@
 
 .para {
   margin-top: 28rpx;
-  color: #5E564E;
+  color: #5C4632;
   font-size: 30rpx;
   line-height: 1.9;
 }
@@ -108,12 +108,12 @@
 
 .other {
   padding: 28rpx 0;
-  border-top: 1rpx solid #E4D9CC;
+  border-top: 1rpx solid #E8D3A4;
 }
 
 .other-date,
 .other-book {
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 24rpx;
 }
 
@@ -132,7 +132,7 @@
   align-items: center;
   padding: 18rpx 32rpx calc(18rpx + env(safe-area-inset-bottom));
   background: rgba(251, 248, 244, 0.96);
-  border-top: 1rpx solid #E4D9CC;
+  border-top: 1rpx solid #E8D3A4;
 }
 
 .dock-meta {
@@ -141,12 +141,12 @@
 
 .dock-status {
   font-size: 26rpx;
-  color: #2C261F;
+  color: #15100C;
 }
 
 .dock-sub {
   margin-top: 4rpx;
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 22rpx;
 }
 
@@ -156,11 +156,11 @@
   line-height: 88rpx;
   text-align: center;
   border-radius: 999rpx;
-  background: #3A2E28;
-  color: #F6F1EA;
+  background: #DD7913;
+  color: #FEF3D5;
   letter-spacing: 4rpx;
 }
 
 .dock-btn.disabled {
-  background: #C4B8AE;
+  background: #E7C98A;
 }

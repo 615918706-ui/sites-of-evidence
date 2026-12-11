@@ -1,10 +1,10 @@
 <view class="page">
-  <nav-bar title="" background="#F3EEE6" />
+  <nav-bar title="" background="#FEF3D5" />
   <view class="notice" wx:if="{{showNotice}}">{{notice}}</view>
 
   <view class="wrap head">
+    <image class="logo" src="/assets/brand/logo.png" mode="widthFix" />
     <view class="eyebrow">{{eyebrow}}</view>
-    <view class="brand serif">{{name}}</view>
     <view class="slogan serif">{{slogan}}</view>
     <view class="intro">{{intro}}</view>
   </view>
@@ -83,7 +83,7 @@
     </view>
 
     <view class="foot">
-      <view class="foot-name serif">{{companyName}}</view>
+      <image class="logo-foot" src="/assets/brand/logo.png" mode="widthFix" />
       <view class="foot-line">{{slogan}}</view>
       <view class="staff" bindtap="goAdmin">工作人员入口</view>
     </view>

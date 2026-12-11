@@ -1,24 +1,28 @@
 /**
- * 拾光读书会 · 网页版内容配置
- * 与小程序 config/club.js 同一份示例文案。换名称、活动、照片，优先只改这个文件。
+ * 听萍气和读书会 · 网页版内容配置
+ * 与小程序 config/club.js 同一份文案。换活动、地址、照片说明，优先只改这个文件。
  * 照片可写相对路径（assets/photos/01.jpg），也可改成 https 地址。
  */
 (function (root) {
   var photos = {
-    window: 'assets/photos/01.jpg',
-    stack: 'assets/photos/02.jpg',
-    lamp: 'assets/photos/03.jpg',
-    shelf: 'assets/photos/04.jpg',
+    scroll: 'assets/photos/01.jpg',
+    door: 'assets/photos/02.jpg',
+    figure: 'assets/photos/03.jpg',
+    detail: 'assets/photos/04.jpg',
+    hall: 'assets/photos/05.jpg',
   }
 
   root.CLUB = {
-    name: '拾光读书会',
-    companyName: '拾光影像',
-    slogan: '把日子读慢一点',
-    eyebrow: '每月一场',
+    name: '听萍气和读书会',
+    nameEn: 'Reading Club',
+    companyName: '听萍气和读书会',
+    slogan: '把一天的光，留给一本书。',
+    eyebrow: 'Reading Club',
+    logo: 'assets/brand/logo.webp',
+    logoPng: 'assets/brand/logo.png',
 
     showPlaceholderNotice: true,
-    placeholderNotice: '当前为示例名称、文案与图片，可在 js/data.js 中整份替换。',
+    placeholderNotice: '品牌已换成听萍气和。场次、地址与部分句子仍可在 js/data.js 中替换。',
 
     /**
      * 报名提交。
@@ -33,11 +37,11 @@
 
     devPreviewAsAdmin: true,
 
-    shareImage: photos.window,
+    shareImage: photos.scroll,
     maxAttendees: 6,
     maxNotes: 200,
 
-    intro: '每月一次，我们在同一张桌子旁坐下。不赶进度，不考试，只把一本慢书读完，再把话留在房间里。',
+    intro: '听萍气和，是一间把光留在纸上的读书会。每月一次，我们在同一张桌子旁坐下，把一本书读完。',
     activitiesIntro: '一场只读一本。报上名之后，我们会在活动前打电话，和你确认座位。',
     galleryIntro: '散场以后，光还留在桌子上。',
 
@@ -67,17 +71,19 @@
     },
 
     heroSlides: [
-      { id: 'slide-window', src: photos.window, kicker: '窗边', title: '把下午留给一本书', activityId: 'slow-spring' },
-      { id: 'slide-stack', src: photos.stack, kicker: '书', title: '一次只读一本', activityId: 'slow-spring' },
-      { id: 'slide-lamp', src: photos.lamp, kicker: '灯下', title: '天色暗下来再读', activityId: 'winter-room' },
-      { id: 'slide-shelf', src: photos.shelf, kicker: '架上', title: '看见，以及不看见', activityId: 'photo-seeing' },
+      { id: 'slide-scroll', src: photos.scroll, kicker: '卷', title: '听萍气和', activityId: 'slow-spring' },
+      { id: 'slide-figure', src: photos.figure, kicker: '光', title: '一页之间', activityId: 'winter-room' },
+      { id: 'slide-hall', src: photos.hall, kicker: '室', title: '把光留在纸上', activityId: 'photo-seeing' },
+      { id: 'slide-door', src: photos.door, kicker: '门', title: '进来坐一会儿', activityId: 'slow-spring' },
+      { id: 'slide-detail', src: photos.detail, kicker: '墨', title: '字还温着', activityId: 'unsent-letter' },
     ],
 
     gallery: [
-      { id: 'g-window', src: photos.window, caption: '窗边的下午' },
-      { id: 'g-stack', src: photos.stack, caption: '读完再叠好' },
-      { id: 'g-lamp', src: photos.lamp, caption: '灯还亮着' },
-      { id: 'g-shelf', src: photos.shelf, caption: '架上的光' },
+      { id: 'g-scroll', src: photos.scroll, caption: '卷上的名字' },
+      { id: 'g-door', src: photos.door, caption: '门前的光' },
+      { id: 'g-figure', src: photos.figure, caption: '一页之间' },
+      { id: 'g-detail', src: photos.detail, caption: '纸上的路' },
+      { id: 'g-hall', src: photos.hall, caption: '读到此处' },
     ],
 
     activities: [
@@ -88,11 +94,11 @@
         author: '汪曾祺',
         date: '2027-01-16',
         time: '14:00–16:30',
-        location: '公司阅览室 · 三楼光廊',
+        location: '听萍书室 · 光廊',
         address: '示例地址，请替换为真实街道',
         status: 'open',
         capacity: 18,
-        cover: photos.lamp,
+        cover: photos.figure,
         summary: '读短章，像在炉边听人把一件小事说完。',
         bring: '空手来就好。现场备有章节摘录，也可以自带书。',
         description: [
@@ -108,11 +114,11 @@
         author: '卡尔·奥诺雷',
         date: '2027-04-17',
         time: '14:00–16:30',
-        location: '公司阅览室 · 三楼光廊',
+        location: '听萍书室 · 光廊',
         address: '示例地址，请替换为真实街道',
         status: 'open',
         capacity: 18,
-        cover: photos.window,
+        cover: photos.scroll,
         summary: '用一个下午，把被催促的时间还回来。',
         bring: '请提前十分钟到。座位按报名顺序留。',
         description: [
@@ -128,11 +134,11 @@
         author: '苏珊·桑塔格',
         date: '2027-05-15',
         time: '14:00–16:30',
-        location: '公司阅览室 · 三楼光廊',
+        location: '听萍书室 · 光廊',
         address: '示例地址，请替换为真实街道',
         status: 'open',
         capacity: 16,
-        cover: photos.shelf,
+        cover: photos.hall,
         summary: '我们靠图像工作，更要问问图像在做什么。',
         bring: '可以带一张犹豫要不要交出的照片，也可以不拿出来。',
         description: [
@@ -148,11 +154,11 @@
         author: '玛格丽特·杜拉斯',
         date: '2026-11-21',
         time: '14:00–16:30',
-        location: '公司阅览室 · 三楼光廊',
+        location: '听萍书室 · 光廊',
         address: '示例地址，请替换为真实街道',
         status: 'ended',
         capacity: 16,
-        cover: photos.stack,
+        cover: photos.detail,
         summary: '关于记忆怎样改写一个下午。',
         bring: '',
         description: [
@@ -163,10 +169,10 @@
     ],
 
     culture: {
-      headline: '我们把阅读留在工作旁边',
-      lede: '拾光影像以摄影为业。读书会是公司里另一件认真的事：每月一个下午，同事、客户与朋友坐到同一张桌子旁。',
-      mission: '留出一段不被占用的时间，让阅读成为人与人相处的方式。',
-      vision: '成为一间愿意为注意力留白的公司。人们想起这里，会想起安静、光，和一本读完的书。',
+      headline: '把光留在纸上',
+      lede: '听萍气和是一间读书会。名字里有听、有萍、有气、有和。每月一个下午，同事、朋友与客人坐到同一张桌子旁。',
+      mission: '留出一个不被占用的下午，让阅读成为见面的方式。',
+      vision: '人们想起这里，会想起暖纸、墨迹，和一本一起读完的书。',
       values: [
         { title: '看见', text: '我们靠注视工作。读书会是把同一种注视，用在人和书上。' },
         { title: '耐心', text: '一本书用一个下午。不被进度表催促。' },
@@ -174,8 +180,8 @@
         { title: '同在', text: '头衔留在门外。座位之间没有主次。' },
       ],
       story: [
-        '拾光影像整天和光打交道，也很容易被日程填满。读书会从一间很小的会议室开始：关掉通知，读同一本书。',
-        '后来客户也来了。座位不多，茶是热的，书可以慢半拍。我们希望这种下午能一直留着。',
+        '听萍气和从一张桌子开始。没有讲台，座位之间没有主次。茶是热的，书可以慢半拍。',
+        '窗边的卷、门前的光、纸上的小人，都是这场聚会的样子。日程与地址仍可替换，名称与标识以品牌为准。',
       ],
     },
 
@@ -187,7 +193,7 @@
         {
           heading: '我们是谁',
           paragraphs: [
-            '「拾光读书会」由示例公司「拾光影像」举办，用于邀请同事、客户与朋友参加线下读书活动。正式名称请在配置中替换。',
+            '「听萍气和读书会」邀请同事、朋友与客人参加线下读书活动。',
           ],
         },
         {

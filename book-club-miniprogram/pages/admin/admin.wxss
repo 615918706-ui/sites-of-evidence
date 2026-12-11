@@ -14,13 +14,13 @@
 }
 
 .hint {
-  color: #8C8178;
+  color: #8A6A45;
 }
 
 .export-ready {
-  background: #FBF8F4;
-  color: #3A2E28;
-  border: 1rpx solid #E4D9CC;
+  background: #FFF9EC;
+  color: #DD7913;
+  border: 1rpx solid #E8D3A4;
 }
 
 .head {
@@ -37,7 +37,7 @@
 
 .count-label {
   margin-top: 8rpx;
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 22rpx;
   letter-spacing: 4rpx;
 }
@@ -45,8 +45,8 @@
 .export {
   padding: 16rpx 28rpx;
   border-radius: 999rpx;
-  background: #3A2E28;
-  color: #F6F1EA;
+  background: #DD7913;
+  color: #FEF3D5;
   font-size: 24rpx;
   letter-spacing: 2rpx;
 }
@@ -66,23 +66,23 @@
   margin: 0 12rpx 12rpx 0;
   padding: 12rpx 22rpx;
   border-radius: 999rpx;
-  border: 2rpx solid #E4D9CC;
-  background: #FBF8F4;
-  color: #5E564E;
+  border: 2rpx solid #E8D3A4;
+  background: #FFF9EC;
+  color: #5C4632;
   font-size: 22rpx;
 }
 
 .chip.on {
-  background: #3A2E28;
-  border-color: #3A2E28;
-  color: #F6F1EA;
+  background: #DD7913;
+  border-color: #DD7913;
+  color: #FEF3D5;
 }
 
 .card {
   margin-top: 20rpx;
   padding: 28rpx 28rpx 22rpx;
-  background: #FBF8F4;
-  border: 1rpx solid #E4D9CC;
+  background: #FFF9EC;
+  border: 1rpx solid #E8D3A4;
   border-radius: 22rpx;
 }
 
@@ -101,13 +101,13 @@
 .meta,
 .notes {
   margin-top: 8rpx;
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 24rpx;
   line-height: 1.6;
 }
 
 .people {
-  color: #A68456;
+  color: #DD7913;
   font-size: 24rpx;
   letter-spacing: 2rpx;
 }
@@ -118,7 +118,7 @@
 }
 
 .notes {
-  color: #5E564E;
+  color: #5C4632;
 }
 
 .del {
@@ -133,7 +133,7 @@
 }
 
 .oid-label {
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 22rpx;
   letter-spacing: 4rpx;
 }
@@ -143,5 +143,5 @@
   font-size: 26rpx;
   line-height: 1.6;
   word-break: break-all;
-  color: #2C261F;
+  color: #15100C;
 }

@@ -28,16 +28,16 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Songti SC", serif;
   font-size: 32rpx;
-  color: #2C261F;
+  color: #15100C;
 }
 
 .back {
   width: 18rpx;
   height: 18rpx;
   margin-left: 8rpx;
-  border-left: 4rpx solid #2C261F;
-  border-bottom: 4rpx solid #2C261F;
+  border-left: 4rpx solid #15100C;
+  border-bottom: 4rpx solid #15100C;
   transform: rotate(45deg);
 }

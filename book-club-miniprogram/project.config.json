@@ -1,5 +1,5 @@
 {
-  "description": "拾光读书会微信小程序。用开发者工具打开本目录，而不是仓库根目录。",
+  "description": "听萍气和读书会微信小程序。用开发者工具打开本目录，而不是仓库根目录。",
   "miniprogramRoot": "./",
   "cloudfunctionRoot": "cloudfunctions/",
   "packOptions": {

@@ -2,7 +2,7 @@
   margin-top: 12rpx;
   font-size: 22rpx;
   letter-spacing: 6rpx;
-  color: #8C8178;
+  color: #8A6A45;
 }
 
 .mission {
@@ -18,14 +18,14 @@
 .vision {
   margin-top: 48rpx;
   padding: 36rpx 32rpx;
-  background: #FBF8F4;
-  border: 1rpx solid #E4D9CC;
+  background: #FFF9EC;
+  border: 1rpx solid #E8D3A4;
   border-radius: 24rpx;
 }
 
 .vision-text {
   margin-top: 16rpx;
-  color: #5E564E;
+  color: #5C4632;
   font-size: 30rpx;
   line-height: 1.8;
 }
@@ -39,13 +39,13 @@
 .value {
   display: flex;
   padding: 32rpx 0;
-  border-bottom: 1rpx solid #E4D9CC;
+  border-bottom: 1rpx solid #E8D3A4;
 }
 
 .value-no {
   width: 72rpx;
   padding-top: 8rpx;
-  color: #A68456;
+  color: #DD7913;
   font-size: 24rpx;
   letter-spacing: 2rpx;
 }
@@ -57,14 +57,14 @@
 
 .value-text {
   margin-top: 10rpx;
-  color: #5E564E;
+  color: #5C4632;
   font-size: 28rpx;
   line-height: 1.75;
 }
 
 .story {
   margin-top: 24rpx;
-  color: #5E564E;
+  color: #5C4632;
   font-size: 30rpx;
   line-height: 1.9;
 }

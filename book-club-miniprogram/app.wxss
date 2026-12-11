@@ -1,7 +1,7 @@
 page {
-  background: #F3EEE6;
-  color: #2C261F;
-  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  background: #FEF3D5;
+  color: #15100C;
+  font-family: "DengXian", "等线", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   font-size: 28rpx;
   line-height: 1.7;
 }
@@ -32,13 +32,17 @@ button::after {
 }
 
 .serif {
-  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "PMingLiU", serif;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Songti SC", "STSong", serif;
   font-weight: normal;
+}
+
+.fangsong {
+  font-family: "FangSong", "STFangsong", "仿宋", "Songti SC", serif;
 }
 
 .page {
   min-height: 100vh;
-  background: #F3EEE6;
+  background: #FEF3D5;
 }
 
 .wrap {
@@ -63,12 +67,12 @@ button::after {
 .section-label {
   font-size: 22rpx;
   letter-spacing: 6rpx;
-  color: #A68456;
+  color: #DD7913;
 }
 
 .section-label {
   margin: 64rpx 0 24rpx;
-  color: #8C8178;
+  color: #8A6A45;
 }
 
 .h1 {
@@ -77,9 +81,13 @@ button::after {
   line-height: 1.22;
 }
 
+.lede, .intro, .para, .story, .summary, .vision-text, .value-text {
+  font-family: "FangSong", "STFangsong", "仿宋", "Songti SC", serif;
+}
+
 .lede {
   margin-top: 24rpx;
-  color: #5E564E;
+  color: #5C4632;
   font-size: 28rpx;
   line-height: 1.85;
 }
@@ -96,13 +104,13 @@ button::after {
 }
 
 .btn {
-  background: #3A2E28;
-  color: #F6F1EA;
+  background: #DD7913;
+  color: #FEF3D5;
 }
 
 .btn-ghost {
-  color: #3A2E28;
-  border: 2rpx solid #D9CBBA;
+  color: #DD7913;
+  border: 2rpx solid #E8D3A4;
   line-height: 92rpx;
 }
 
@@ -117,7 +125,7 @@ button::after {
 .loading {
   padding: 180rpx 48rpx;
   text-align: center;
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 24rpx;
   letter-spacing: 4rpx;
 }
@@ -126,7 +134,7 @@ button::after {
   width: 40rpx;
   height: 4rpx;
   margin: 0 auto 22rpx;
-  background: #A68456;
+  background: #DD7913;
   animation: pulse 1.4s ease-in-out infinite;
 }
 

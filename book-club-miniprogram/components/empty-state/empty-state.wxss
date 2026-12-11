@@ -7,21 +7,21 @@
   width: 48rpx;
   height: 2rpx;
   margin: 0 auto 28rpx;
-  background: #A68456;
+  background: #DD7913;
 }
 
 .title {
   font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
   font-size: 36rpx;
   line-height: 1.45;
-  color: #2C261F;
+  color: #15100C;
 }
 
 .desc {
   margin-top: 16rpx;
   font-size: 26rpx;
   line-height: 1.75;
-  color: #8C8178;
+  color: #8A6A45;
 }
 
 .slot {

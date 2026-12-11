@@ -5,7 +5,7 @@
 .rule {
   width: 48rpx;
   height: 2rpx;
-  background: #A68456;
+  background: #DD7913;
 }
 
 .title {
@@ -22,13 +22,13 @@
 
 .when {
   margin-top: 10rpx;
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 26rpx;
 }
 
 .body,
 .quiet {
-  color: #5E564E;
+  color: #5C4632;
   font-size: 30rpx;
   line-height: 1.85;
 }
@@ -39,6 +39,6 @@
 
 .quiet {
   margin-top: 20rpx;
-  color: #8C8178;
+  color: #8A6A45;
   font-size: 26rpx;
 }

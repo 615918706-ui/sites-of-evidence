@@ -28,6 +28,7 @@ Page({
 
   data: {
     name: club.name,
+    logo: club.logo,
     companyName: club.companyName,
     slogan: club.slogan,
     eyebrow: club.eyebrow,
