@@ -46,10 +46,11 @@
       <view class="feature" data-id="{{next.id}}" bindtap="openDetail" hover-class="pressed" hover-stay-time="80">
         <image class="feature-img" src="{{next.cover}}" mode="aspectFill" />
         <view class="feature-body">
-          <view class="feature-meta">{{next.dateText}} · {{next.weekday}} · {{next.time}}</view>
+          <view class="feature-meta">{{next.edition}} · {{next.dateText}} {{next.weekday}}</view>
           <view class="feature-title serif">{{next.theme}}</view>
-          <view class="feature-book">{{next.book}} · {{next.author}}</view>
+          <view class="feature-book">{{next.subtitle}}</view>
           <view class="feature-loc">{{next.location}}</view>
+          <view class="feature-meta">签到 {{next.checkin}} · 分享 {{next.time}}</view>
         </view>
       </view>
     </view>

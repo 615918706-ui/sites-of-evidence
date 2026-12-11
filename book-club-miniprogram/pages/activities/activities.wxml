@@ -18,11 +18,11 @@
       </view>
       <view class="main">
         <view class="top">
-          <text class="status {{item.status}}">{{item.statusText}}</text>
-          <text class="time">{{item.weekday}} {{item.time}}</text>
+          <text class="status {{item.status}}">{{item.edition || item.statusText}}</text>
+          <text class="time">{{item.weekday}} 签到 {{item.checkin}}</text>
         </view>
         <view class="theme serif">{{item.theme}}</view>
-        <view class="book">{{item.book}} · {{item.author}}</view>
+        <view class="book">{{item.subtitle}} · 分享 {{item.time}}</view>
         <view class="loc">{{item.location}}</view>
         <view
           wx:if="{{item.status === 'open'}}"

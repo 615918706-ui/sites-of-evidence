@@ -15,9 +15,9 @@
         data-id="{{item.id}}"
         bindtap="onPickActivity"
       >
-        <view class="choice-date">{{item.dateText}} {{item.weekday}} {{item.time}}</view>
+        <view class="choice-date">{{item.dateText}} {{item.weekday}} · 签到 {{item.checkin}} · 分享 {{item.time}}</view>
         <view class="choice-title serif">{{item.theme}}</view>
-        <view class="choice-book">{{item.book}} · {{item.location}}</view>
+        <view class="choice-book">{{item.subtitle}} · {{item.location}}</view>
       </view>
       <view class="err" wx:if="{{errors.activityId}}">{{errors.activityId}}</view>
     </view>
@@ -60,7 +60,7 @@
       <view class="label">公司 / 职业</view>
       <input
         class="input {{focusField === 'company' ? 'focus' : ''}} {{errors.company ? 'bad' : ''}}"
-        placeholder="例如：听萍书室 · 编辑"
+        placeholder="例如：策展 · 编辑"
         placeholder-class="ph"
         maxlength="40"
         data-field="company"

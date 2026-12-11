@@ -4,6 +4,8 @@
  * 照片可写相对路径（assets/photos/01.jpg），也可改成 https 地址。
  */
 (function (root) {
+  // 业主文稿写「昕萍气和」，标识为「听萍气和」。改这一处即可全站切换。
+  var clubName = '听萍气和'
   var photos = {
     scroll: 'assets/photos/01.jpg',
     door: 'assets/photos/02.jpg',
@@ -13,9 +15,10 @@
   }
 
   root.CLUB = {
-    name: '听萍气和读书会',
+    name: clubName + '读书会',
+    clubName: clubName,
     nameEn: 'Reading Club',
-    companyName: '听萍气和读书会',
+    companyName: clubName + '读书会',
     slogan: '把一天的光，留给一本书。',
     eyebrow: '',
     logo: 'assets/brand/logo.webp',
@@ -41,8 +44,8 @@
     maxAttendees: 6,
     maxNotes: 200,
 
-    intro: '听萍气和，是一间把光留在纸上的读书会。每月一次，我们在同一张桌子旁坐下，把一本书读完。',
-    activitiesIntro: '一场只读一本。报上名之后，我们会在活动前打电话，和你确认座位。',
+    intro: clubName + '读书会。每月一次，我们在同一张桌子旁坐下。',
+    activitiesIntro: '第二十五期，特邀李伊宁老师。报上名之后，我们会在活动前与你确认。',
     galleryIntro: '散场以后，光还留在桌子上。',
 
     sections: {
@@ -71,11 +74,11 @@
     },
 
     heroSlides: [
-      { id: 'slide-scroll', src: photos.scroll, kicker: '卷', title: '听萍气和', activityId: 'slow-spring', focus: 'center 58%' },
-      { id: 'slide-figure', src: photos.figure, kicker: '光', title: '一页之间', activityId: 'winter-room', focus: 'center 78%' },
-      { id: 'slide-hall', src: photos.hall, kicker: '室', title: '把光留在纸上', activityId: 'photo-seeing', focus: 'center 62%' },
-      { id: 'slide-door', src: photos.door, kicker: '门', title: '进来坐一会儿', activityId: 'slow-spring', focus: 'center 48%' },
-      { id: 'slide-detail', src: photos.detail, kicker: '墨', title: '字还温着', activityId: 'unsent-letter', focus: 'center 70%' },
+      { id: 'slide-scroll', src: photos.scroll, kicker: '第二十五期', title: '当代艺术的跨界实践', activityId: 'session-25', focus: 'center 58%' },
+      { id: 'slide-figure', src: photos.figure, kicker: '光', title: '一页之间', activityId: 'session-25', focus: 'center 78%' },
+      { id: 'slide-hall', src: photos.hall, kicker: '室', title: '把光留在纸上', activityId: 'session-25', focus: 'center 62%' },
+      { id: 'slide-door', src: photos.door, kicker: '门', title: '进来坐一会儿', activityId: 'session-25', focus: 'center 48%' },
+      { id: 'slide-detail', src: photos.detail, kicker: '墨', title: '字还温着', activityId: 'session-25', focus: 'center 70%' },
     ],
 
     gallery: [
@@ -88,89 +91,37 @@
 
     activities: [
       {
-        id: 'winter-room',
-        theme: '冬天的房间',
-        book: '《人间草木》',
-        author: '汪曾祺',
-        date: '2027-01-16',
-        time: '14:00–16:30',
-        location: '听萍书室 · 光廊',
-        address: '',
+        id: 'session-25',
+        edition: '第二十五期',
+        theme: '当代艺术的跨界实践及最新国际趋势',
+        subtitle: '李伊宁',
+        guestName: '李伊宁',
+        guestEn: 'Erin Li',
+        date: '2026-12-20',
+        checkin: '14:00',
+        time: '14:30–17:00',
+        location: '蔚来汽车先进制造新桥二工厂 牛屋',
+        address: '安徽省合肥市蜀山区高刘街道冒北路1677号',
         status: 'open',
-        capacity: 18,
-        cover: photos.figure,
-        summary: '读短章，像在炉边听人把一件小事说完。',
-        bring: '空手来就好。现场备有章节摘录，也可以自带书。',
-        description: [
-          '汪曾祺写草木、吃食和故人，句子短，气味长。一月的下午适合这种温度。',
-          '我们会挑几篇慢慢读，再留一段不说话的时间。你可以说一句喜欢的，也可以只是听。',
-          '房间有暖气。茶是热的。',
-        ],
-      },
-      {
-        id: 'slow-spring',
-        theme: '缓慢的力量',
-        book: '《慢的美学》',
-        author: '卡尔·奥诺雷',
-        date: '2027-04-17',
-        time: '14:00–16:30',
-        location: '听萍书室 · 光廊',
-        address: '',
-        status: 'open',
-        capacity: 18,
         cover: photos.scroll,
-        summary: '用一个下午，把被催促的时间还回来。',
-        bring: '请提前十分钟到。座位按报名顺序留。',
-        description: [
-          '这本书不为效率辩护。它讲走路、吃饭、读一页书时，人可以不被催促。',
-          '我们先安静读完摘选的章节，再轮流说一句真正留下来的话。没有演讲，也不打卡。',
-          '若你只想来坐着听，也很好。',
+        focus: 'center 58%',
+        opening: '看见树叶飘落时，寒风吹起枯叶在裙边飞舞，我想着“冬天来了”',
+        questions: [
+          '什么是当代艺术？',
+          '当代艺术对我们的生活和灵魂有着怎样启示和碰撞？',
         ],
-      },
-      {
-        id: 'photo-seeing',
-        theme: '看见，以及不看见',
-        book: '《论摄影》',
-        author: '苏珊·桑塔格',
-        date: '2027-05-15',
-        time: '14:00–16:30',
-        location: '听萍书室 · 光廊',
-        address: '',
-        status: 'open',
-        capacity: 16,
-        cover: photos.hall,
-        summary: '我们靠图像工作，更要问问图像在做什么。',
-        bring: '可以带一张犹豫要不要交出的照片，也可以不拿出来。',
-        description: [
-          '桑塔格写人们如何透过照片占有世界。对一间影像公司，这是一本该当面读的书。',
-          '讨论只留两个问题：我们在看什么，我们没在看什么。',
-          '不设投影。光线以房间为准。',
-        ],
-      },
-      {
-        id: 'unsent-letter',
-        theme: '一封不必寄出的信',
-        book: '《情人》',
-        author: '玛格丽特·杜拉斯',
-        date: '2026-11-21',
-        time: '14:00–16:30',
-        location: '听萍书室 · 光廊',
-        address: '',
-        status: 'ended',
-        capacity: 16,
-        cover: photos.detail,
-        summary: '关于记忆怎样改写一个下午。',
-        bring: '',
-        description: [
-          '杜拉斯把一段旧事写成信。我们读了开头的渡轮，又谈记忆如何选择光线。',
-          '这场已经结束。若你错过了，下一本在报名页里。',
+        lead: '“' + clubName + '”读书会第二十五期，特邀当代知名策展人李伊宁老师带来——当代艺术的跨界实践及最新国际趋势。',
+        guestBio: [
+          '李伊宁（Erin Li）当代艺术知名策展人。毕业于香港大学社会学及艺术史专业，曾就职于香港大馆当代美术馆和英国Delfina基金会，现任伦敦YDP艺术空间策展人。',
+          '常受邀于牛津大学、英国皇家艺术学院、英国泰特美术馆等院校和机构做演讲和访谈，并担任多个国际艺术奖项的评审。',
+          '她的代表性策展项目有“Bubbling”(2026年, YDP) 和“圆缺俱乐部”（2022年，大馆当代美术馆）等，其策展实践多关注具身性、现场性和鲜活性，涉及街舞与现场艺术等跨领域的当代艺术探索，具有可辩识的艺术风格和专业影响力。',
         ],
       },
     ],
 
     culture: {
       headline: '把光留在纸上',
-      lede: '听萍气和是一间读书会。名字里有听、有萍、有气、有和。每月一个下午，同事、朋友与客人坐到同一张桌子旁。',
+      lede: clubName + '读书会，每月一个下午，同事、朋友与客人坐到同一张桌子旁。',
       mission: '留出一个不被占用的下午，让阅读成为见面的方式。',
       vision: '人们想起这里，会想起暖纸、墨迹，和一本一起读完的书。',
       values: [
@@ -180,7 +131,7 @@
         { title: '同在', text: '头衔留在门外。座位之间没有主次。' },
       ],
       story: [
-        '听萍气和从一张桌子开始。没有讲台，座位之间没有主次。茶是热的，书可以慢半拍。',
+        clubName + '从一张桌子开始。没有讲台，座位之间没有主次。茶是热的，书可以慢半拍。',
         '窗边的卷、门前的光、纸上的小人，都是这场聚会的样子。',
       ],
     },
@@ -193,7 +144,7 @@
         {
           heading: '我们是谁',
           paragraphs: [
-            '「听萍气和读书会」邀请同事、朋友与客人参加线下读书活动。',
+            '「' + clubName + '读书会」邀请同事、朋友与客人参加线下活动。',
           ],
         },
         {

@@ -5,11 +5,12 @@ var cloud = require('../../utils/cloud.js')
 var share = require('../../behaviors/share.js')
 
 function emptyForm() {
+  var open = openActivities()
   return {
     name: '',
     phone: '',
     company: '',
-    activityId: '',
+    activityId: open[0] ? open[0].id : '',
     attendees: 1,
     source: '',
     notes: '',

@@ -6,20 +6,38 @@
       <image class="hero-img" src="{{activity.cover}}" mode="aspectFill" />
     </view>
     <view class="wrap body">
-      <view class="status {{activity.status}}">{{activity.statusText}}</view>
+      <view class="status {{activity.status}}">{{activity.edition || activity.statusText}}</view>
       <view class="title serif">{{activity.theme}}</view>
-      <view class="summary">{{activity.summary}}</view>
+      <view class="opening serif" wx:if="{{activity.opening}}">{{activity.opening}}</view>
+      <view class="question" wx:for="{{activity.questions}}" wx:key="*this">{{item}}</view>
+      <view class="para lead" wx:if="{{activity.lead}}">{{activity.lead}}</view>
+      <view class="summary" wx:if="{{activity.summary}}">{{activity.summary}}</view>
 
-      <view class="book">
+      <view class="book" wx:if="{{activity.book}}">
         <view class="kicker">这一本</view>
         <view class="book-title serif">{{activity.book}}</view>
         <view class="book-author">{{activity.author}}</view>
       </view>
 
+      <view class="book" wx:if="{{activity.guestName}}">
+        <view class="kicker">嘉宾简介</view>
+        <view class="book-title serif">{{activity.guestName}}</view>
+        <view class="book-author" wx:if="{{activity.guestEn}}">{{activity.guestEn}}</view>
+      </view>
+      <view class="para" wx:for="{{activity.guestBio}}" wx:for-item="bio" wx:key="*this">{{bio}}</view>
+
       <view class="meta">
         <view class="meta-row">
           <view class="meta-k">时间</view>
-          <view class="meta-v">{{activity.dateText}} {{activity.weekday}} {{activity.time}}</view>
+          <view class="meta-v">{{activity.dateText}} {{activity.weekday}}</view>
+        </view>
+        <view class="meta-row" wx:if="{{activity.checkin}}">
+          <view class="meta-k">签到</view>
+          <view class="meta-v">{{activity.checkin}}</view>
+        </view>
+        <view class="meta-row" wx:if="{{activity.time}}">
+          <view class="meta-k">{{activity.checkin ? '分享' : '时间'}}</view>
+          <view class="meta-v">{{activity.time}}</view>
         </view>
         <view class="meta-row">
           <view class="meta-k">地点</view>

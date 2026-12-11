@@ -39,6 +39,19 @@
   function openActivities() {
     return activities().filter(function (item) { return item.status === 'open' })
   }
+  function eventSub(item) {
+    if (item.subtitle) return item.subtitle
+    if (item.book) return item.book + (item.author ? ' · ' + item.author : '')
+    return ''
+  }
+  function eventWhen(item) {
+    var bits = []
+    if (item.dateText) bits.push(item.dateText)
+    if (item.weekday) bits.push(item.weekday)
+    if (item.checkin) bits.push('签到 ' + item.checkin)
+    if (item.time) bits.push((item.checkin ? '分享 ' : '') + item.time)
+    return bits.join(' · ')
+  }
   function findActivity(id) {
     var list = activities()
     var i
@@ -135,7 +148,7 @@
     }).join('')
     var feature = ''
     if (next) {
-      feature = '<div class="section-label">最近一场</div><a class="feature" href="#/activity/' + esc(next.id) + '"><img class="feature-img" src="' + esc(next.cover) + '" alt=""><div class="feature-body"><div class="feature-meta">' + esc(next.dateText) + ' · ' + esc(next.weekday) + ' · ' + esc(next.time) + '</div><div class="feature-title serif">' + esc(next.theme) + '</div><div class="feature-book">' + esc(next.book) + ' · ' + esc(next.author) + '</div><div class="feature-loc">' + esc(next.location) + '</div></div></a>'
+      feature = '<div class="section-label">最近一场</div><a class="feature" href="#/activity/' + esc(next.id) + '"><img class="feature-img" src="' + esc(next.cover) + '" alt="" style="object-position:' + esc(next.focus || 'center 62%') + '"><div class="feature-body"><div class="feature-meta">' + esc(next.edition ? next.edition + ' · ' : '') + esc(eventWhen(next)) + '</div><div class="feature-title serif">' + esc(next.theme) + '</div><div class="feature-book">' + esc(eventSub(next)) + '</div><div class="feature-loc">' + esc(next.location) + '</div></div></a>'
     }
     var signupHref = next ? '#/signup?activity=' + encodeURIComponent(next.id) : '#/signup'
     var quoteFrom = CLUB.quote.from ? '<div class="quote-from">' + esc(CLUB.quote.from) + '</div>' : ''
@@ -209,7 +222,7 @@
       var link = item.status === 'open'
         ? '<a class="signup-link" href="#/signup?activity=' + encodeURIComponent(item.id) + '">报名</a>'
         : ''
-      return '<div class="row" data-href="#/activity/' + esc(item.id) + '"><div class="date"><div class="day serif">' + esc(item.day) + '</div><div class="month">' + esc(item.month) + '</div></div><div class="main"><div class="top"><span class="status ' + esc(item.status) + '">' + esc(item.statusText) + '</span><span class="time">' + esc(item.weekday) + ' ' + esc(item.time) + '</span></div><div class="theme serif">' + esc(item.theme) + '</div><div class="book-line">' + esc(item.book) + ' · ' + esc(item.author) + '</div><div class="loc">' + esc(item.location) + '</div>' + link + '</div></div>'
+      return '<div class="row" data-href="#/activity/' + esc(item.id) + '"><div class="date"><div class="day serif">' + esc(item.day) + '</div><div class="month">' + esc(item.month) + '</div></div><div class="main"><div class="top"><span class="status ' + esc(item.status) + '">' + esc(item.edition || item.statusText) + '</span><span class="time">' + esc(item.weekday) + (item.checkin ? ' 签到 ' + item.checkin : ' ' + item.time) + '</span></div><div class="theme serif">' + esc(item.theme) + '</div><div class="book-line">' + esc(eventSub(item)) + (item.time ? ' · 分享 ' + item.time : '') + '</div><div class="loc">' + esc(item.location) + '</div>' + link + '</div></div>'
     }).join('')
     return '<div class="wrap page-top"><div class="lede">' + esc(CLUB.activitiesIntro) + '</div>' + rows + '<a class="btn" href="#/signup">报名参加</a></div>'
   }
@@ -224,6 +237,12 @@
     var paras = (activity.description || []).map(function (para) {
       return '<p class="para">' + esc(para) + '</p>'
     }).join('')
+    var questions = (activity.questions || []).map(function (q) {
+      return '<p class="question">' + esc(q) + '</p>'
+    }).join('')
+    var bios = (activity.guestBio || []).map(function (para) {
+      return '<p class="para">' + esc(para) + '</p>'
+    }).join('')
     var otherHtml = others.map(function (item) {
       return '<a class="other" href="#/activity/' + esc(item.id) + '"><div class="other-date">' + esc(item.month) + esc(item.day) + '日</div><div class="other-theme serif">' + esc(item.theme) + '</div><div class="other-book">' + esc(item.book) + '</div></a>'
     }).join('')
@@ -234,11 +253,18 @@
         ? '<a class="dock-btn" href="#/signup?activity=' + encodeURIComponent(activity.id) + '">报名参加</a>'
         : '<button type="button" class="dock-btn disabled" data-action="closed">报名已截止</button>') +
       '</div>'
-    return '<div class="hero"><img class="hero-img" src="' + esc(activity.cover) + '" alt=""></div>' +
-      '<div class="wrap body-pad"><div class="status ' + esc(activity.status) + '">' + esc(activity.statusText) + '</div>' +
-      '<div class="title serif">' + esc(activity.theme) + '</div><div class="summary">' + esc(activity.summary) + '</div>' +
-      '<div class="book"><div class="kicker">这一本</div><div class="book-title serif">' + esc(activity.book) + '</div><div class="book-author">' + esc(activity.author) + '</div></div>' +
-      '<div class="meta"><div class="meta-row"><div class="meta-k">时间</div><div class="meta-v">' + esc(activity.dateText + ' ' + activity.weekday + ' ' + activity.time) + '</div></div>' +
+    return '<div class="hero"><img class="hero-img" src="' + esc(activity.cover) + '" alt="" style="object-position:' + esc(activity.focus || 'center 62%') + '"></div>' +
+      '<div class="wrap body-pad"><div class="status ' + esc(activity.status) + '">' + esc(activity.edition || activity.statusText) + '</div>' +
+      '<div class="title serif">' + esc(activity.theme) + '</div>' +
+      (activity.opening ? '<p class="opening serif">' + esc(activity.opening) + '</p>' : '') +
+      questions +
+      (activity.lead ? '<p class="para lead">' + esc(activity.lead) + '</p>' : '') +
+      (activity.summary ? '<div class="summary">' + esc(activity.summary) + '</div>' : '') +
+      (activity.book ? '<div class="book"><div class="kicker">这一本</div><div class="book-title serif">' + esc(activity.book) + '</div><div class="book-author">' + esc(activity.author) + '</div></div>' : '') +
+      (activity.guestName ? '<div class="book"><div class="kicker">嘉宾简介</div><div class="book-title serif">' + esc(activity.guestName) + '</div>' + (activity.guestEn ? '<div class="book-author en">' + esc(activity.guestEn) + '</div>' : '') + '</div>' + bios : '') +
+      '<div class="meta"><div class="meta-row"><div class="meta-k">时间</div><div class="meta-v">' + esc(activity.dateText + ' ' + activity.weekday) + '</div></div>' +
+      (activity.checkin ? '<div class="meta-row"><div class="meta-k">签到</div><div class="meta-v">' + esc(activity.checkin) + '</div></div>' : '') +
+      (activity.time ? '<div class="meta-row"><div class="meta-k">' + (activity.checkin ? '分享' : '时间') + '</div><div class="meta-v">' + esc(activity.time) + '</div></div>' : '') +
       '<div class="meta-row"><div class="meta-k">地点</div><div class="meta-v">' + esc(activity.location) + '</div></div>' +
       (activity.address ? '<div class="meta-row"><div class="meta-k">地址</div><div class="meta-v">' + esc(activity.address) + '</div></div>' : '') +
       (activity.capacity ? '<div class="meta-row"><div class="meta-k">人数</div><div class="meta-v">限 ' + esc(activity.capacity) + ' 人</div></div>' : '') +
@@ -281,10 +307,10 @@
       return emptyBlock('眼下没有开放的场次', '日程还在排。你可以先看看已经写好的活动。') + '<div class="wrap"><a class="btn" href="#/activities">去看活动</a></div>'
     }
     var selected = route.query.get('activity') || ''
-    if (!open.some(function (item) { return item.id === selected })) selected = ''
+    if (!open.some(function (item) { return item.id === selected })) selected = open[0].id
     attendees = 1
     var choices = open.map(function (item) {
-      return '<button type="button" class="choice' + (item.id === selected ? ' on' : '') + '" data-action="pick" data-id="' + esc(item.id) + '"><div class="choice-date">' + esc(item.dateText + ' ' + item.weekday + ' ' + item.time) + '</div><div class="choice-title serif">' + esc(item.theme) + '</div><div class="choice-book">' + esc(item.book) + ' · ' + esc(item.location) + '</div></button>'
+      return '<button type="button" class="choice' + (item.id === selected ? ' on' : '') + '" data-action="pick" data-id="' + esc(item.id) + '"><div class="choice-date">' + esc(eventWhen(item)) + '</div><div class="choice-title serif">' + esc(item.theme) + '</div><div class="choice-book">' + esc(eventSub(item) ? eventSub(item) + ' · ' : '') + esc(item.location) + '</div></button>'
     }).join('')
     var chips = CLUB.sources.map(function (item) {
       return '<button type="button" class="chip" data-action="source" data-value="' + esc(item) + '">' + esc(item) + '</button>'
@@ -294,7 +320,7 @@
       '<div class="field" id="field-activityId"><div class="label">选择场次</div>' + choices + '<input type="hidden" name="activityId" value="' + esc(selected) + '"><div class="err" data-err="activityId"></div></div>' +
       fieldInput('name', '姓名', '怎么称呼你', 'text', 20) +
       '<div class="field" id="field-phone"><div class="label">手机号</div><input class="input" name="phone" inputmode="numeric" maxlength="11" placeholder="11 位中国大陆手机号" autocomplete="tel"><div class="hint">' + esc(CLUB.phoneHint) + '</div><div class="err" data-err="phone"></div></div>' +
-      fieldInput('company', '公司 / 职业', '例如：听萍书室 · 编辑', 'text', 40) +
+      fieldInput('company', '公司 / 职业', '例如：策展 · 编辑', 'text', 40) +
       '<div class="field" id="field-attendees"><div class="label">参加人数</div><div class="stepper"><button type="button" class="step" data-action="count" data-delta="-1">－</button><div class="step-num serif" id="attendee-num">1</div><button type="button" class="step" data-action="count" data-delta="1">＋</button></div><div class="hint">一次最多 ' + esc(CLUB.maxAttendees) + ' 人，含你自己。</div><div class="err" data-err="attendees"></div></div>' +
       '<div class="field" id="field-source"><div class="label">如何知道我们</div><div class="chips">' + chips + '</div><input type="hidden" name="source" value=""><div class="err" data-err="source"></div></div>' +
       '<div class="field" id="field-notes"><div class="label-row"><div class="label">备注</div><div class="count" id="notes-count">0/' + esc(CLUB.maxNotes) + '</div></div><textarea class="textarea" name="notes" maxlength="' + esc(CLUB.maxNotes) + '" placeholder="选填。饮食、同行人，或想提前说的话。"></textarea><div class="err" data-err="notes"></div></div>' +

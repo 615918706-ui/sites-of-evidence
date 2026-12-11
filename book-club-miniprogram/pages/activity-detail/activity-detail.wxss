@@ -36,6 +36,20 @@
   line-height: 1.25;
 }
 
+.opening {
+  margin-top: 28rpx;
+  font-size: 36rpx;
+  line-height: 1.7;
+}
+.question {
+  margin-top: 20rpx;
+  padding-left: 20rpx;
+  border-left: 4rpx solid #FFC766;
+  color: #5C4632;
+  font-size: 30rpx;
+  line-height: 1.8;
+}
+.lead { margin-top: 36rpx; }
 .summary {
   margin-top: 20rpx;
   color: #5C4632;
