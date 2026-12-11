@@ -10,22 +10,13 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
 body {
   margin: 0;
-  background: #F4EFE6;
+  background-color: #FDFAF5;
+  background-image: url("../assets/brand/paper.png");
+  background-repeat: repeat;
   color: #15100C;
   font-family: "DengXian", "等线", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   font-size: max(15px, 0.3rem);
   line-height: 1.75;
-}
-
-.grain {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.14;
-  mix-blend-mode: multiply;
 }
 
 button, input, textarea { font-family: inherit; }
@@ -68,7 +59,9 @@ a { color: inherit; }
   position: sticky;
   top: 0;
   z-index: 20;
-  background: #F4EFE6;
+  background-color: #FDFAF5;
+  background-image: url("../assets/brand/paper.png");
+  background-repeat: repeat;
   padding-top: max(0.16rem, env(safe-area-inset-top));
 }
 
@@ -819,7 +812,9 @@ a { color: inherit; }
     top: 0;
     z-index: 30;
     padding: 22px 0 16px;
-    background: rgba(244, 239, 230, 0.94);
+    background-color: #FDFAF5;
+    background-image: url("../assets/brand/paper.png");
+    background-repeat: repeat;
   }
   .desk-logo img { height: 36px; width: auto; display: block; }
   .desk-links { display: flex; align-items: center; gap: 2px; }

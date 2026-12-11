@@ -2,7 +2,7 @@ Component({
   properties: {
     title: { type: String, value: '' },
     showBack: { type: Boolean, value: false },
-    background: { type: String, value: '#F4EFE6' },
+    background: { type: String, value: '#FDFAF5' },
   },
 
   data: {

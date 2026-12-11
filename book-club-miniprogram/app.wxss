@@ -1,5 +1,7 @@
 page {
-  background: #F4EFE6;
+  background-color: #FDFAF5;
+  background-image: url('/assets/brand/paper.png');
+  background-repeat: repeat;
   color: #15100C;
   font-family: "DengXian", "等线", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   font-size: 28rpx;
@@ -42,7 +44,7 @@ button::after {
 
 .page {
   min-height: 100vh;
-  background: #F4EFE6;
+  background-color: transparent;
 }
 
 .wrap {

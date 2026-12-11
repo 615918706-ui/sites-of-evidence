@@ -1,5 +1,5 @@
 <view class="page">
-  <nav-bar title="文化" background="#F4EFE6" />
+  <nav-bar title="文化" background="#FDFAF5" />
   <view class="wrap">
     <view class="eyebrow">{{companyName}}</view>
     <view class="h1 serif">{{culture.headline}}</view>
