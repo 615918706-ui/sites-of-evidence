@@ -11,10 +11,10 @@
     "pages/admin/admin"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#FEF3D5",
+    "navigationBarBackgroundColor": "#F4EFE6",
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "昕萍气和读书会",
-    "backgroundColor": "#FEF3D5",
+    "backgroundColor": "#F4EFE6",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {

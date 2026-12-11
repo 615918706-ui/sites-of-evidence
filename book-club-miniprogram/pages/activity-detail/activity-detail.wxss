@@ -1,5 +1,5 @@
 .has-dock {
-  padding-bottom: 180rpx;
+  padding-bottom: 240rpx;
 }
 
 .hero {
@@ -144,18 +144,22 @@
   z-index: 30;
   display: flex;
   align-items: center;
-  padding: 18rpx 32rpx calc(18rpx + env(safe-area-inset-bottom));
-  background: rgba(251, 248, 244, 0.96);
-  border-top: 1rpx solid #E8D3A4;
+  padding: 16rpx 28rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: rgba(251, 247, 240, 0.96);
+  border-top: 1rpx solid #E0D0BE;
+  box-shadow: 0 -10rpx 28rpx rgba(92, 70, 50, 0.05);
 }
 
 .dock-meta {
-  width: 180rpx;
+  flex: 0 0 auto;
+  margin-right: 24rpx;
 }
 
 .dock-status {
-  font-size: 26rpx;
-  color: #15100C;
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+  line-height: 1;
+  color: #8A6A45;
 }
 
 .dock-sub {
@@ -171,10 +175,11 @@
   text-align: center;
   border-radius: 999rpx;
   background: #DD7913;
-  color: #FEF3D5;
+  color: #3A2412;
   letter-spacing: 4rpx;
 }
 
 .dock-btn.disabled {
-  background: #E7C98A;
+  background: #F0D994;
+  color: #6B5344;
 }

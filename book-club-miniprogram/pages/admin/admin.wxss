@@ -46,7 +46,7 @@
   padding: 16rpx 28rpx;
   border-radius: 999rpx;
   background: #DD7913;
-  color: #FEF3D5;
+  color: #3A2412;
   font-size: 24rpx;
   letter-spacing: 2rpx;
 }
@@ -75,7 +75,7 @@
 .chip.on {
   background: #DD7913;
   border-color: #DD7913;
-  color: #FEF3D5;
+  color: #3A2412;
 }
 
 .card {

@@ -1,5 +1,5 @@
 <view class="page {{activity ? 'has-dock' : ''}}">
-  <nav-bar title="活动详情" showBack="{{true}}" background="#FEF3D5" />
+  <nav-bar title="活动详情" showBack="{{true}}" background="#F4EFE6" />
 
   <block wx:if="{{activity}}">
     <view class="hero">

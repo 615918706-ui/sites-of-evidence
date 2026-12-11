@@ -140,7 +140,7 @@
 .chip.on {
   background: #DD7913;
   border-color: #DD7913;
-  color: #FEF3D5;
+  color: #3A2412;
 }
 
 .consent {
@@ -170,8 +170,8 @@
   width: 16rpx;
   height: 8rpx;
   margin: 8rpx 0 0 8rpx;
-  border-left: 3rpx solid #FEF3D5;
-  border-bottom: 3rpx solid #FEF3D5;
+  border-left: 3rpx solid #3A2412;
+  border-bottom: 3rpx solid #3A2412;
   transform: rotate(-45deg);
 }
 

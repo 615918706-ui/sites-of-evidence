@@ -1,5 +1,5 @@
 <view class="page">
-  <nav-bar title="已报名" showBack="{{true}}" background="#FEF3D5" />
+  <nav-bar title="已报名" showBack="{{true}}" background="#F4EFE6" />
   <view class="wrap">
     <view class="rule"></view>
     <view class="title serif">{{success.title}}</view>

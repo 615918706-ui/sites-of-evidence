@@ -1,5 +1,5 @@
 <view class="page">
-  <nav-bar title="相册" background="#FEF3D5" />
+  <nav-bar title="相册" background="#F4EFE6" />
 
   <view class="wrap" wx:if="{{left.length || right.length}}">
     <view class="lede">{{intro}}</view>

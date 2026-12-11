@@ -526,7 +526,9 @@
     else if (route.name === 'success') html = renderSuccess(route)
     else if (route.name === 'privacy') html = renderPrivacy()
     main.innerHTML = html
-    Array.prototype.forEach.call(main.children, function (el) { el.classList.add('rise') })
+    Array.prototype.forEach.call(main.children, function (el) {
+      if (!el.classList.contains('dock')) el.classList.add('rise')
+    })
     if (route.name === 'home') initSwiper()
     if (route.name === 'signup') bindSignup()
     if (route.name !== 'activity') appEl.classList.remove('has-dock')
